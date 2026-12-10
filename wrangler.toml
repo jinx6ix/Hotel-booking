@@ -1,0 +1,9 @@
+name = "jaetravel"
+compatibility_date = "2026-12-10"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".open-next"
+
+[vars]
+# NEXT_PUBLIC_* values are embedded at build time; set them here.
+# Secrets (SMTP credentials, API keys) go in Cloudflare Pages settings
+# as environment variables / secrets instead.
