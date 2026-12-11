@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:cf": "npx @opennextjs/cloudflare build",
+    "build:cf": "pnpm exec opennextjs-cloudflare build",
     "pages:build": "pnpm run build:cf && node scripts/cf-pages-prepare.js",
     "pages:deploy": "pnpm run pages:build && wrangler pages deploy .open-next --project-name jaetravel",
     "start": "next start",
