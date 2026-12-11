@@ -3,8 +3,9 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, MapPin, Calendar, Users } from 'lucide-react';
-import { locations } from '@/lib/data';
+import { MapPin, Calendar, Users } from "lucide-react";
+import { locations } from "@/lib/data";
+import { Button } from "@/components/ui/button";
 
 export function SearchBar() {
   const router = useRouter();
@@ -16,8 +17,7 @@ export function SearchBar() {
     children: 0
   });
   
-  const [dateError, setDateError] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [dateError, setDateError] = useState("");
 
   // Get today's date in YYYY-MM-DD format for min date attributes
   const today = new Date().toISOString().split('T')[0];
@@ -64,14 +64,11 @@ export function SearchBar() {
     }
   };
 
-  const handleSearch = async () => {
-    // Validate
+  const handleSearch = () => {
     if (searchParams.checkIn && searchParams.checkOut && searchParams.checkOut < searchParams.checkIn) {
-      setDateError('Check-out date must be after check-in date');
+      setDateError("Check-out must be after check-in");
       return;
     }
-
-    setIsLoading(true);
 
     // Build query string
     const params = new URLSearchParams();
@@ -92,7 +89,7 @@ export function SearchBar() {
       if (adults === 1 && children === 0) {
         guestOptions.push({
           value: `1 Adult, 0 Children`,
-          label: `1 Adult`
+          label: "1 adult"
         });
       } else {
         guestOptions.push({
@@ -104,22 +101,22 @@ export function SearchBar() {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl p-4 md:p-6 border border-gray-100">
+    <section className="bg-white border border-gray-200 rounded-3xl p-4 md:p-6">
       <div className="grid md:grid-cols-4 gap-4">
         {/* Destination */}
         <div className="relative">
-          <label htmlFor="destination" className="block text-sm font-semibold text-gray-800 mb-2">
-            Destination
+          <label htmlFor="destination" className="block text-sm font-medium text-gray-700 mb-2">
+            Where are you going?
           </label>
           <div className="relative">
-            <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={20} />
+            <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
             <select
               id="destination"
               value={searchParams.destination}
               onChange={handleDestinationChange}
-              className="w-full pl-10 pr-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 appearance-none bg-white text-gray-800 font-medium"
+              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 appearance-none bg-white text-gray-900 font-medium"
             >
-              <option value="">All Safari Destinations</option>
+              <option value="">Any destination</option>
               {locations.map(location => (
                 <option key={location.id} value={location.slug}>
                   {location.name}
@@ -131,11 +128,11 @@ export function SearchBar() {
 
         {/* Check-in */}
         <div className="relative">
-          <label htmlFor="check-in" className="block text-sm font-semibold text-gray-800 mb-2">
+          <label htmlFor="check-in" className="block text-sm font-medium text-gray-700 mb-2">
             Check-in
           </label>
           <div className="relative">
-            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={20} />
+            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
             <input
               id="check-in"
               type="date"
@@ -150,11 +147,11 @@ export function SearchBar() {
 
         {/* Check-out */}
         <div className="relative">
-          <label htmlFor="check-out" className="block text-sm font-semibold text-gray-800 mb-2">
+          <label htmlFor="check-out" className="block text-sm font-medium text-gray-700 mb-2">
             Check-out
           </label>
           <div className="relative">
-            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={20} />
+            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
             <input
               id="check-out"
               type="date"
@@ -174,11 +171,11 @@ export function SearchBar() {
 
         {/* Guests */}
         <div className="relative">
-          <label htmlFor="guests" className="block text-sm font-semibold text-gray-800 mb-2">
+          <label htmlFor="guests" className="block text-sm font-medium text-gray-700 mb-2">
             Guests
           </label>
           <div className="relative">
-            <Users className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={20} />
+            <Users className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
             <select
               id="guests"
               value={`${searchParams.adults} Adults, ${searchParams.children} Children`}
@@ -195,43 +192,43 @@ export function SearchBar() {
         </div>
       </div>
 
-      {/* Error summary */}
-      {dateError && (
-        <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
-          <p className="text-red-600 text-sm flex items-center gap-2">
-            <span className="font-bold">⚠</span>
-            {dateError}
-          </p>
-        </div>
-      )}
+        {dateError && (
+          <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+            <p className="text-red-600 text-sm">{dateError}</p>
+          </div>
+        )}
 
-      {/* Search button */}
-      <div className="mt-6 flex justify-center md:justify-end">
-        <button
-          onClick={handleSearch}
-          disabled={isLoading || !!dateError}
-          className={`
-            w-full md:w-auto px-10 py-4 rounded-xl font-bold text-lg transition 
-            flex items-center justify-center gap-3 shadow-lg hover:shadow-xl
-            ${isLoading || dateError
-              ? 'bg-gray-400 cursor-not-allowed'
-              : 'bg-amber-600 hover:bg-amber-700 text-white'
-            }
-          `}
-        >
-          {isLoading ? (
-            <>
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              Searching...
-            </>
-          ) : (
-            <>
-              <Search size={22} />
-              Search Hotels & Lodges
-            </>
-          )}
-        </button>
-      </div>
-    </div>
+        <div className="mt-6 flex justify-center md:justify-end">
+          <Button
+            onClick={handleSearch}
+            disabled={!!dateError}
+            variant="secondary"
+            size="lg"
+            className="w-full md:w-auto"
+          >
+            <SearchIcon size={22} />
+            Find places to stay
+          </Button>
+        </div>
+      </section>
+    );
+}
+
+function SearchIcon({ size }: { size: number }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      className={`w-${size} h-${size} shrink-0`}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+      />
+    </svg>
   );
 }

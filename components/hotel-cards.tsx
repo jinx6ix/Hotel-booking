@@ -4,6 +4,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Star, MapPin, Heart, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface HotelCardProps {
   hotel: {
@@ -36,9 +37,15 @@ export function HotelCard({ hotel }: HotelCardProps) {
             {hotel.badge}
           </div>
         )}
-        <button title="Save" className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm p-2.5 rounded-full hover:bg-white transition shadow-md">
+        <Button
+          variant="ghost"
+          size="icon"
+          title="Save"
+          aria-label="Save"
+          className="absolute top-3 right-3"
+        >
           <Heart size={18} className="text-gray-700" />
-        </button>
+        </Button>
       </div>
 
       <div className="p-5">

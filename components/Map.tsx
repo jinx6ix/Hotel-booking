@@ -101,11 +101,8 @@ const Map: React.FC<MapProps> = ({
   };
 
   return (
-    <LoadScript 
-      googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''}
-      loadingElement={<div className="w-full h-full bg-gray-200 animate-pulse" />}
-      onLoad={() => console.log('Google Maps API loaded successfully')}
-      onError={() => console.error('Failed to load Google Maps API')}
+    <LoadScript
+      googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""}
     >
       <GoogleMap
         mapContainerStyle={containerStyle}
@@ -117,7 +114,7 @@ const Map: React.FC<MapProps> = ({
           streetViewControl: true,
           fullscreenControl: true,
           zoomControl: true,
-          gestureHandling: 'greedy'
+          gestureHandling: "greedy",
         }}
         onLoad={(map) => {
           mapRef.current = map;
@@ -129,8 +126,8 @@ const Map: React.FC<MapProps> = ({
             position={marker.position}
             title={marker.title}
             icon={{
-              url: '/map-marker.png',
-              scaledSize: getScaledSize()
+              url: "/map-marker.png",
+              scaledSize: getScaledSize(),
             }}
           />
         ))}

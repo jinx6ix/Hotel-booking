@@ -11,6 +11,7 @@ import rehypeRaw from "rehype-raw";
 
 import Giscus from "@giscus/react";
 import { Share2, ChevronLeft, ChevronRight, Calendar, User, Clock, Heart, MessageSquare } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface BlogPost {
   id: number;
@@ -120,13 +121,15 @@ export default function BlogPostClient({ post, author, relatedPosts }: BlogPostC
           </Link>
 
           <div className="flex items-center gap-8">
-            <button
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={handleLike}
-              className={`flex items-center gap-2 ${isLiked ? 'text-red-500' : 'text-gray-600'} hover:text-red-500 transition`}
+              className="flex items-center gap-2"
             >
               <Heart size={20} fill={isLiked ? "currentColor" : "none"} />
               <span>{likeCount}</span>
-            </button>
+            </Button>
             <SocialShare 
               title={post.title} 
               url={`https://www.jaetravel.com/blog/${post.id}`} 
@@ -226,12 +229,13 @@ export default function BlogPostClient({ post, author, relatedPosts }: BlogPostC
               className="flex-1 px-5 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500"
               required
             />
-            <button
+            <Button
               type="submit"
-              className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-medium transition"
+              variant="secondary"
+              size="sm"
             >
               Subscribe
-            </button>
+            </Button>
           </form>
 
           <p className="text-sm text-gray-600 mt-4">
@@ -386,38 +390,42 @@ function SocialShare({ title, url }: { title: string; url: string }) {
 
   return (
     <div className="flex items-center gap-6">
-      <button
+      <Button
+        variant="ghost"
+        size="icon"
         onClick={() => handleShare('twitter')}
-        className="text-gray-600 hover:text-blue-600 transition p-2 rounded-full hover:bg-blue-50"
         aria-label="Share on Twitter"
         title="Share on Twitter"
       >
         <Share2 size={20} />
-      </button>
-      <button
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
         onClick={() => handleShare('facebook')}
-        className="text-gray-600 hover:text-blue-700 transition p-2 rounded-full hover:bg-blue-50"
         aria-label="Share on Facebook"
         title="Share on Facebook"
       >
         <Share2 size={20} />
-      </button>
-      <button
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
         onClick={() => handleShare('whatsapp')}
-        className="text-gray-600 hover:text-green-600 transition p-2 rounded-full hover:bg-green-50"
         aria-label="Share on WhatsApp"
         title="Share on WhatsApp"
       >
         <Share2 size={20} />
-      </button>
-      <button
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
         onClick={() => handleShare('linkedin')}
-        className="text-gray-600 hover:text-blue-800 transition p-2 rounded-full hover:bg-blue-50"
         aria-label="Share on LinkedIn"
         title="Share on LinkedIn"
       >
         <Share2 size={20} />
-      </button>
+      </Button>
     </div>
   );
 }

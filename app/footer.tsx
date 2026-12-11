@@ -1,5 +1,6 @@
-import Link from "next/link"
-import { Facebook, Twitter, Instagram } from "lucide-react"
+import Link from "next/link";
+import { Facebook, Twitter, Instagram } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function Footer() {
   return (
@@ -8,11 +9,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
             <h4 className="font-bold text-white mb-4">Jaetravel Expeditions</h4>
-            <p className="text-sm">Premium safari tours and hotel bookings across Kenya's finest destinations.</p>
+            <p className="text-sm">Your gateway to Kenya's finest safari destinations.</p>
           </div>
 
           <div>
-            <h4 className="font-bold text-white mb-4">Quick Links</h4>
+            <h4 className="font-bold text-white mb-4">Quick links</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/destinations" className="hover:text-orange-400 transition">
@@ -64,7 +65,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-white mb-4">Follow Us</h4>
+            <h4 className="font-bold text-white mb-4">Follow us</h4>
             <div className="flex gap-4">
               <a href="#" className="hover:text-orange-400 transition">
                 <Facebook size={20} />

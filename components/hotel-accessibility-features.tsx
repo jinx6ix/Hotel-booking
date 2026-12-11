@@ -21,6 +21,7 @@ import {
   Camera
 } from "lucide-react";
 import type { Hotel } from "@/lib/accessible";
+import { Button } from "@/components/ui/button";
 
 interface HotelAccessibilityFeaturesProps {
   hotel: Hotel;
@@ -99,14 +100,16 @@ export function HotelAccessibilityFeatures({ hotel }: HotelAccessibilityFeatures
   return (
     <>
       {/* Features Button */}
-      <button
+      <Button
+        variant="secondary"
+        size="lg"
         onClick={() => setShowAllFeatures(true)}
-        className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2 shadow-lg"
+        className="flex items-center gap-2 shadow-lg"
       >
         <Accessibility size={20} />
         See all accessibility features
         <ChevronRight size={18} />
-      </button>
+      </Button>
 
       {/* Detailed Features Modal */}
       {showAllFeatures && (
@@ -114,13 +117,16 @@ export function HotelAccessibilityFeatures({ hotel }: HotelAccessibilityFeatures
           <div className="min-h-screen px-4 py-8">
             <div className="bg-white rounded-2xl shadow-2xl max-w-5xl mx-auto relative">
               {/* Close Button */}
-              <button
+              <Button
+                variant="ghost"
+                size="icon"
                 title="Close"
                 onClick={() => setShowAllFeatures(false)}
-                className="absolute top-4 right-4 bg-gray-100 hover:bg-gray-200 rounded-full p-2 transition-colors z-10"
+                aria-label="Close"
+                className="absolute top-4 right-4 z-10"
               >
                 <X size={24} />
-              </button>
+              </Button>
 
               {/* Header */}
               <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-t-2xl">
@@ -164,46 +170,46 @@ export function HotelAccessibilityFeatures({ hotel }: HotelAccessibilityFeatures
 
                 {/* Section Navigation */}
                 <div className="flex gap-4 mb-6 border-b pb-4 overflow-x-auto">
-                  <button 
+                  <Button
+                    variant="outline"
+                    size="sm"
                     onClick={() => toggleSection('bathroom')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg transition whitespace-nowrap ${
-                      expandedSection === 'bathroom' ? 'bg-blue-100 text-blue-700 font-medium' : 'hover:bg-gray-100'
-                    }`}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition whitespace-nowrap"
                   >
                     <Bath size={18} />
                     Bathroom
                     {expandedSection === 'bathroom' ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-                  </button>
-                  <button 
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
                     onClick={() => toggleSection('room')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg transition whitespace-nowrap ${
-                      expandedSection === 'room' ? 'bg-blue-100 text-blue-700 font-medium' : 'hover:bg-gray-100'
-                    }`}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition whitespace-nowrap"
                   >
                     <Bed size={18} />
                     Room
                     {expandedSection === 'room' ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-                  </button>
-                  <button 
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
                     onClick={() => toggleSection('entrance')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg transition whitespace-nowrap ${
-                      expandedSection === 'entrance' ? 'bg-blue-100 text-blue-700 font-medium' : 'hover:bg-gray-100'
-                    }`}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition whitespace-nowrap"
                   >
                     <DoorOpen size={18} />
                     Entrance
                     {expandedSection === 'entrance' ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-                  </button>
-                  <button 
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
                     onClick={() => toggleSection('restaurant')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg transition whitespace-nowrap ${
-                      expandedSection === 'restaurant' ? 'bg-blue-100 text-blue-700 font-medium' : 'hover:bg-gray-100'
-                    }`}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition whitespace-nowrap"
                   >
                     <Users size={18} />
                     Restaurant
                     {expandedSection === 'restaurant' ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-                  </button>
+                  </Button>
                 </div>
 
                 {/* Bathroom Section */}
@@ -665,18 +671,16 @@ export function HotelAccessibilityFeatures({ hotel }: HotelAccessibilityFeatures
 
                 {/* Action Buttons */}
                 <div className="flex gap-4 mt-6">
-                  <button
+                  <Button
+                    variant="ghost"
                     onClick={() => setShowAllFeatures(false)}
-                    className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-lg font-bold transition"
+                    className="flex-1 py-3 rounded-lg font-bold"
                   >
                     Close
-                  </button>
-                  <a
-                    href={`/hotels/${hotel.id}`}
-                    className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-center py-3 rounded-lg font-bold transition"
-                  >
-                    View Hotel Details
-                  </a>
+                  </Button>
+                  <Button asChild variant="secondary" className="flex-1 text-center py-3 rounded-lg font-bold">
+                    <a href={`/hotels/${hotel.id}`}>View hotel details</a>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -687,30 +691,39 @@ export function HotelAccessibilityFeatures({ hotel }: HotelAccessibilityFeatures
       {/* Image Gallery Modal */}
       {selectedImage && (
         <div className="fixed inset-0 bg-black/95 z-[60] flex items-center justify-center">
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             title="Close"
             onClick={closeImageGallery}
-            className="absolute top-4 right-4 text-white hover:text-gray-300 bg-black/50 p-2 rounded-full z-10"
+            aria-label="Close"
+            className="absolute top-4 right-4 z-10"
           >
             <X size={32} />
-          </button>
+          </Button>
           
           {imageGallery.length > 1 && (
             <>
-              <button
+              <Button
+                variant="ghost"
+                size="icon"
                 title="Previous"
                 onClick={() => navigateGallery('prev')}
-                className="absolute left-4 text-white hover:text-gray-300 bg-black/50 p-3 rounded-full"
+                aria-label="Previous"
+                className="absolute left-4 z-10"
               >
                 <ChevronLeft size={32} />
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
                 title="Next"
                 onClick={() => navigateGallery('next')}
-                className="absolute right-4 text-white hover:text-gray-300 bg-black/50 p-3 rounded-full"
+                aria-label="Next"
+                className="absolute right-4 z-10"
               >
                 <ChevronRight size={32} />
-              </button>
+              </Button>
             </>
           )}
 

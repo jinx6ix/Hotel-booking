@@ -6,7 +6,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { hotels } from '@/lib/data';
 import { locations } from '@/lib/data';
-import { Star, MapPin, Users, Filter } from 'lucide-react';
+import { Star, MapPin, Users, Filter } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 interface SearchResultsProps {
   searchParams: {
@@ -100,13 +101,15 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
         
         <div className="flex gap-3">
           {/* Filter toggle */}
-          <button
+          <Button
+            variant="outline"
+            size="sm"
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+            className="flex items-center gap-2"
           >
             <Filter size={18} />
             Filters
-          </button>
+          </Button>
           
           {/* Sort dropdown */}
           <select
@@ -153,12 +156,13 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
 
             {/* Room type filter could go here */}
             
-            <button
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => setPriceRange([0, 2000])}
-              className="text-sm text-amber-600 hover:text-amber-700"
             >
-              Reset Filters
-            </button>
+              Reset filters
+            </Button>
           </div>
         )}
 

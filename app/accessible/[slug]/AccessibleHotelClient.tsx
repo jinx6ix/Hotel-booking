@@ -17,10 +17,12 @@ import {
 } from "lucide-react";
 import { AccessibilityModal } from "@/app/accessible/AccessibilityModal";
 import type { Hotel } from "@/lib/accessible";
+import { Button } from "@/components/ui/button";
 
 interface AccessibleHotelClientProps {
   hotel: Hotel;
   accessibleRoomCount: number;
+  initialFilter?: string;
 }
 
 // Helper function to convert YouTube URL to embed URL
@@ -135,13 +137,15 @@ function HotelVideo({ videoUrl, videoEmbedUrl, hotelName, hotelImage }: HotelVid
       ) : (
         <div className="relative rounded-2xl overflow-hidden bg-black aspect-video">
           {renderVideo()}
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setShowVideo(false)}
-            className="absolute top-4 right-4 bg-black/70 text-white p-2 rounded-full hover:bg-black/90 transition backdrop-blur-sm z-10"
+            className="absolute top-4 right-4 z-10"
             aria-label="Close video"
           >
             <X size={20} />
-          </button>
+          </Button>
         </div>
       )}
     </div>
@@ -179,21 +183,25 @@ function GalleryModal({ images, initialIndex, onClose, hotelName }: GalleryModal
       onKeyDown={handleKeyDown}
       tabIndex={0}
     >
-      <button 
-        onClick={onClose} 
-        className="absolute top-4 right-4 text-white hover:text-gray-300 bg-black/50 p-2 rounded-full transition-colors z-10"
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={onClose}
+        className="absolute top-4 right-4 z-10"
         aria-label="Close gallery"
       >
         <X size={32} />
-      </button>
+      </Button>
       
-      <button 
-        onClick={prevImage} 
-        className="absolute left-4 text-white hover:text-gray-300 bg-black/50 p-3 rounded-full transition-colors"
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={prevImage}
+        className="absolute left-4 z-10"
         aria-label="Previous image"
       >
         <ChevronLeft size={32} />
-      </button>
+      </Button>
       
       <div className="relative max-w-7xl max-h-[90vh]">
         <Image
@@ -206,13 +214,15 @@ function GalleryModal({ images, initialIndex, onClose, hotelName }: GalleryModal
         />
       </div>
       
-      <button 
-        onClick={nextImage} 
-        className="absolute right-4 text-white hover:text-gray-300 bg-black/50 p-3 rounded-full transition-colors"
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={nextImage}
+        className="absolute right-4 z-10"
         aria-label="Next image"
       >
         <ChevronRight size={32} />
-      </button>
+      </Button>
       
       <p className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white text-lg bg-black/50 px-4 py-2 rounded-full">
         {currentIndex + 1} / {images.length}
@@ -255,52 +265,52 @@ const categoryIcons: Record<string, React.ReactNode> = {
 // Selling points data
 const sellingPoints = [
   {
-    icon: <Shield className="w-8 h-8 text-green-600" />,
-    title: "Verified Accessibility",
-    description: "All accessibility features have been verified by our team to ensure accuracy."
+    icon: <Shield className="w-8 h-8 text-amber-600" />,
+    title: "Checked by real people",
+    description: "Every accessibility feature here was verified in person by our team — no guesswork, no stock photos."
   },
   {
-    icon: <Heart className="w-8 h-8 text-green-600" />,
-    title: "Comfort & Independence",
-    description: "Thoughtfully designed spaces that promote independence and comfort."
+    icon: <Heart className="w-8 h-8 text-amber-600" />,
+    title: "Built for independence",
+    description: "Roll-in showers, wide doorways, and grab bars so you can move around without asking for help."
   },
   {
-    icon: <Award className="w-8 h-8 text-green-600" />,
-    title: "Trained Staff",
-    description: "Our staff is trained to assist guests with disabilities with care and respect."
+    icon: <Award className="w-8 h-8 text-amber-600" />,
+    title: "Staff who understand",
+    description: "The team here is trained to assist guests with disabilities — with care, not pity."
   },
   {
-    icon: <Compass className="w-8 h-8 text-green-600" />,
-    title: "Accessible Adventures",
-    description: "Enjoy accessible safari vehicles, boat rides, and guided tours."
+    icon: <Compass className="w-8 h-8 text-amber-600" />,
+    title: "Accessible safaris too",
+    description: "Wheelchair-friendly vehicles, boat rides, and guided tours so you don't miss out on Kenya."
   }
 ];
 
 // FAQ Data
 const faqs = [
   {
-    question: "What is the door width for accessible rooms?",
-    answer: "All accessible rooms have doorways that are at least 34 inches (86cm) wide to accommodate standard wheelchairs and mobility scooters."
+    question: "How wide are the doorways in accessible rooms?",
+    answer: "All accessible rooms have doorways at least 34 inches (86cm) wide — enough for standard wheelchairs and mobility scooters to pass through comfortably."
   },
   {
     question: "Do you have roll-in showers?",
-    answer: "Yes, all accessible rooms feature roll-in showers with zero threshold entry. Grab bars and a shower seat are also included."
+    answer: "Yes. Every accessible room has a roll-in shower with no threshold to step over. Grab bars and a shower seat come standard."
   },
   {
-    question: "Is the swimming pool accessible?",
-    answer: "Yes, our swimming pool has a gradual entry ramp. A pool lift is also available upon request with 24-hour notice."
+    question: "Is the pool wheelchair accessible?",
+    answer: "Yes. The pool has a gradual entry ramp, and we have a pool lift available — just let us know 24 hours ahead and we'll have it ready."
   },
   {
     question: "Do you have accessible parking?",
-    answer: "Yes, we have designated accessible parking spaces located near the main entrance with a 5ft access aisle."
+    answer: "Yes. Designated accessible parking spots are right by the main entrance, each with a 5ft access aisle for getting in and out of your vehicle."
   },
   {
     question: "Are service animals allowed?",
-    answer: "Yes, service animals are always welcome. Please inform us in advance so we can make appropriate arrangements."
+    answer: "Of course — service animals are always welcome. Just tell us when you book so we can make sure everything's set up for you."
   },
   {
     question: "Do you offer accessible transportation?",
-    answer: "We have accessible vehicles available for airport transfers and tours. Please request at least 24-48 hours in advance."
+    answer: "We do. Accessible vehicles for airport transfers and tours are available — please request at least 24-48 hours in advance so we can arrange it."
   }
 ];
 
@@ -351,20 +361,24 @@ function RoomImageCarousel({ images, roomType, className = "", onImageClick }: R
         
         {displayImages.length > 1 && (
           <>
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={(e) => { e.stopPropagation(); prevImage(); }}
-              className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/70 text-white p-2 rounded-full hover:bg-black/90 transition backdrop-blur-sm"
+              className="absolute left-2 top-1/2 -translate-y-1/2 z-10"
               aria-label="Previous room image"
             >
               <ChevronLeft size={20} />
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={(e) => { e.stopPropagation(); nextImage(); }}
-              className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/70 text-white p-2 rounded-full hover:bg-black/90 transition backdrop-blur-sm"
+              className="absolute right-2 top-1/2 -translate-y-1/2 z-10"
               aria-label="Next room image"
             >
               <ChevronRight size={20} />
-            </button>
+            </Button>
           </>
         )}
       </div>
@@ -372,14 +386,12 @@ function RoomImageCarousel({ images, roomType, className = "", onImageClick }: R
       {displayImages.length > 1 && (
         <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
           {displayImages.map((_, index) => (
-            <button
+            <Button
               key={index}
+              variant="ghost"
+              size="sm"
               onClick={(e) => { e.stopPropagation(); goToImage(index); }}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === currentImageIndex 
-                  ? "bg-white scale-110" 
-                  : "bg-white/50 hover:bg-white/70"
-              }`}
+              className="w-3 h-3 p-0 min-w-[auto]"
               aria-label={`View room image ${index + 1}`}
             />
           ))}
@@ -395,7 +407,7 @@ function RoomImageCarousel({ images, roomType, className = "", onImageClick }: R
   );
 }
 
-export function AccessibleHotelClient({ hotel, accessibleRoomCount }: AccessibleHotelClientProps) {
+export function AccessibleHotelClient({ hotel, accessibleRoomCount, initialFilter }: AccessibleHotelClientProps) {
   const [showAccessibilityModal, setShowAccessibilityModal] = useState(false);
   const [showGallery, setShowGallery] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState(0);
@@ -411,6 +423,11 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
     roomType: "",
     userEmail: "",
   });
+
+  const [roomFilter, setRoomFilter] = useState(initialFilter || "accessible");
+
+  const showAccessibleRooms = roomFilter === "accessible" || roomFilter === "all";
+  const showStandardRooms = roomFilter !== "accessible";
 
   // Gallery images array - NOW USING hotel.gallery from the updated accessible.ts
   const galleryImages = hotel.gallery || [hotel.image];
@@ -526,6 +543,10 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                 {hotel.name}
               </h1>
               
+              <p className="text-xl text-amber-200 mb-8 max-w-xl">
+                A wheelchair-accessible stay in {hotel.location}, Kenya — checked in person so you can travel with confidence.
+              </p>
+              
               <div className="flex flex-wrap items-center gap-6 text-sm md:text-base">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-5 h-5" />
@@ -546,16 +567,20 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                   <span className="text-2xl font-bold">${hotel.price}</span>
                   <span className="text-sm">/night avg</span>
                 </div>
-                <button 
+                <Button
+                  variant="secondary"
                   onClick={() => setShowBookingModal(true)}
-                  className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors"
+                  className="whitespace-nowrap"
                 >
-                  Check Availability
-                </button>
-                <button className="bg-white/20 hover:bg-white/30 text-white px-6 py-2 rounded-lg font-semibold transition-colors flex items-center gap-2">
+                  Check availability
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="flex items-center gap-2"
+                >
                   <Phone className="w-4 h-4" />
-                  Call to Book
-                </button>
+                  Call to book
+                </Button>
               </div>
             </div>
           </div>
@@ -577,25 +602,27 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
             {/* Main Content - Left Column */}
             <div className="lg:col-span-2 space-y-8">
               {/* Accessibility CTA Button */}
-              <div className="bg-linear-to-r from-green-50 to-blue-50 rounded-xl p-6 border border-green-200">
+              <div className="bg-linear-to-r from-amber-50 to-orange-50 rounded-xl p-6 border border-amber-100">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="bg-green-600 p-3 rounded-full">
+                    <div className="bg-amber-600 p-3 rounded-full">
                       <Accessibility className="w-8 h-8 text-white" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-bold text-gray-900">Accessibility Features Available</h2>
-                      <p className="text-gray-600 text-sm">This hotel is fully equipped for guests with mobility needs</p>
+                      <h2 className="text-xl font-bold text-gray-900">Accessibility You Can Count On</h2>
+                      <p className="text-gray-600 text-sm">This hotel has been checked in person for wheelchair access — roll-in showers, wide doorways, grab bars, and more.</p>
                     </div>
                   </div>
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="lg"
                     onClick={() => setShowAccessibilityModal(true)}
-                    className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-xl font-semibold flex items-center gap-2 transition shadow-md hover:shadow-lg"
+                    className="flex items-center gap-2"
                   >
                     <Accessibility size={22} />
-                    See All Accessible Features
+                    See all accessible features
                     <ArrowRight size={18} />
-                  </button>
+                  </Button>
                 </div>
               </div>
 
@@ -622,12 +649,13 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                     <Camera className="w-6 h-6 text-blue-600" />
                     Photo Gallery
                   </h2>
-                  <button 
+                  <Button
+                    variant="ghost"
+                    size="sm"
                     onClick={() => { setGalleryIndex(0); setShowGallery(true); }}
-                    className="text-blue-600 text-sm hover:underline"
                   >
-                    View All {galleryImages.length} Photos
-                  </button>
+                    View all {galleryImages.length} photos
+                  </Button>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                   {galleryImages.slice(0, 7).map((img, idx) => (
@@ -648,25 +676,26 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                     </div>
                   ))}
                   {galleryImages.length > 7 && (
-                    <button 
+                    <Button
+                      variant="secondary"
                       onClick={() => { setGalleryIndex(0); setShowGallery(true); }}
-                      className="bg-linear-to-r from-orange-500 to-amber-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold hover:from-orange-600 hover:to-amber-600 transition-all duration-300 p-6 min-h-[200px]"
+                      className="flex flex-col items-center justify-center font-semibold min-h-[200px] px-6 py-6"
                     >
                       <span className="text-2xl mb-2">+{galleryImages.length - 7}</span>
-                      <span>View All Photos</span>
-                    </button>
+                      <span>View all photos</span>
+                    </Button>
                   )}
                 </div>
               </section>
 
               {/* Accessibility Score */}
-              <div className="bg-linear-to-r from-blue-50 to-green-50 rounded-xl p-6 border border-blue-100">
+              <div className="bg-linear-to-r from-amber-50 to-orange-50 rounded-xl p-6 border border-amber-100">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                   <div className="text-center md:text-left">
                     <div className="text-sm text-gray-600 mb-1">Accessibility Score</div>
-                    <div className={`text-5xl font-bold ${score >= 90 ? "text-green-600" : "text-blue-600"}`}>{score}%</div>
+                    <div className={`text-5xl font-bold ${score >= 90 ? "text-amber-600" : "text-blue-600"}`}>{score}%</div>
                     <div className="text-lg font-semibold text-gray-800 mt-1">
-                      {score >= 90 ? "Excellent Accessibility" : "Good Accessibility"}
+                      {score >= 90 ? "Excellent accessibility" : "Good accessibility"}
                     </div>
                   </div>
                   
@@ -703,8 +732,8 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
               {hotel.accessibilityFeatures && hotel.accessibilityFeatures.length > 0 && (
                 <section className="bg-white rounded-xl shadow-sm p-6">
                   <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                    <Accessibility className="w-6 h-6 text-green-600" />
-                    Key Accessibility Features
+                    <Accessibility className="w-6 h-6 text-amber-600" />
+                    Things That Make Getting Around Easier
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {hotel.accessibilityFeatures.slice(0, 6).map((feature) => (
@@ -738,20 +767,22 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                     ))}
                   </div>
                   {hotel.accessibilityFeatures.length > 6 && (
-                    <button 
+                    <Button
+                      variant="ghost"
+                      size="sm"
                       onClick={() => setShowAccessibilityModal(true)}
-                      className="mt-4 text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center gap-1"
+                      className="mt-4 flex items-center gap-1"
                     >
                       View all {hotel.accessibilityFeatures.length} features
                       <ArrowRight className="w-4 h-4" />
-                    </button>
+                    </Button>
                   )}
                 </section>
               )}
 
               {/* Hotel Description */}
               <section className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-4">About This Accessible Hotel</h2>
+                <h2 className="text-2xl font-bold mb-4">What to Expect Here</h2>
                 <p className="text-gray-700 leading-relaxed">{hotel.description}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <span className="bg-blue-50 text-blue-700 text-sm px-3 py-1 rounded-full">✓ Verified Accessible</span>
@@ -768,7 +799,7 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
 
               {/* Selling Points */}
               <section className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-6 text-center">Why Choose This Accessible Hotel?</h2>
+                <h2 className="text-2xl font-bold mb-6 text-center">What Makes This Hotel Work for You</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {sellingPoints.map((point, idx) => (
                     <div key={idx} className="flex gap-4 p-4 bg-gray-50 rounded-xl">
@@ -783,11 +814,11 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
               </section>
 
               {/* ACCESSIBLE ROOMS SECTION */}
-              {accessibleRooms.length > 0 && (
+              {showAccessibleRooms && accessibleRooms.length > 0 && (
                 <section className="bg-white rounded-xl shadow-sm p-6">
                   <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                     <CheckCircle className="w-6 h-6 text-green-600" />
-                    Accessible Room Options
+                    Accessible Rooms
                   </h2>
                   <p className="text-gray-600 mb-6">
                     Our accessible rooms are designed with your comfort and independence in mind. 
@@ -922,12 +953,14 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                               <div className="text-right shrink-0">
                                 <div className="text-2xl font-bold text-blue-600">${room.price}</div>
                                 <div className="text-sm text-gray-500">per night</div>
-                                <button 
+                                <Button
+                                  variant="secondary"
+                                  size="sm"
                                   onClick={() => { setBookingForm({...bookingForm, roomType: room.type}); setShowBookingModal(true); }}
-                                  className="mt-3 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg text-sm font-semibold transition-colors"
+                                  className="mt-3"
                                 >
-                                  Book Now
-                                </button>
+                                  Book now
+                                </Button>
                               </div>
                             </div>
                           </div>
@@ -939,7 +972,7 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
               )}
 
               {/* STANDARD ROOMS SECTION */}
-              {standardRooms.length > 0 && (
+              {showStandardRooms && standardRooms.length > 0 && (
                 <section className="bg-white rounded-xl shadow-sm p-6">
                   <details className="border border-gray-200 rounded-lg">
                     <summary className="cursor-pointer p-4 bg-gray-50 rounded-lg font-medium flex items-center justify-between hover:bg-gray-100 transition">
@@ -967,7 +1000,9 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                             </div>
                             <div className="text-right">
                               <div className="text-lg font-semibold text-gray-700">${room.price}</div>
-                              <button className="mt-2 text-blue-600 text-sm hover:underline">View Details</button>
+                              <Button variant="ghost" size="sm" className="mt-2">
+                                View details
+                              </Button>
                             </div>
                           </div>
                         </div>
@@ -979,7 +1014,7 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
 
               {/* Amenities */}
               <section className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-4">Hotel Amenities</h2>
+                <h2 className="text-2xl font-bold mb-4">What's Available Here</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {hotel.amenities.map((amenity, index) => (
                     <div key={index} className="flex items-center gap-2 text-sm text-gray-600 p-2 bg-gray-50 rounded-lg">
@@ -992,13 +1027,14 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
 
               {/* FAQ */}
               <section className="bg-white rounded-xl shadow-sm p-6">
-                <h2 className="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
+                <h2 className="text-2xl font-bold mb-4">Questions Guests Often Ask</h2>
                 <div className="space-y-3">
                   {faqs.map((faq, idx) => (
                     <div key={idx} className="border border-gray-200 rounded-lg">
-                      <button
-                        onClick={() => toggleFAQ(idx)}
+                      <Button
+                        variant="ghost"
                         className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50 transition-colors"
+                        onClick={() => toggleFAQ(idx)}
                       >
                         <span className="font-medium text-gray-800">{faq.question}</span>
                         {expandedFAQs.includes(idx) ? (
@@ -1006,7 +1042,7 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                         ) : (
                           <ChevronDown className="w-5 h-5 text-gray-500" />
                         )}
-                      </button>
+                      </Button>
                       {expandedFAQs.includes(idx) && (
                         <div className="p-4 pt-0 text-gray-600 text-sm border-t border-gray-100">
                           {faq.answer}
@@ -1022,7 +1058,7 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
             <div className="space-y-6">
               {/* Booking Card */}
               <div className="bg-white rounded-xl shadow-lg p-6 sticky top-24">
-                <h3 className="text-xl font-bold mb-4">Book Your Accessible Stay</h3>
+                <h3 className="text-xl font-bold mb-4">Book Your Stay</h3>
                 <div className="mb-4">
                   <span className="text-3xl font-bold text-blue-600">${hotel.price}</span>
                   <span className="text-gray-600"> / night avg</span>
@@ -1079,12 +1115,13 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                   />
                 </div>
 
-                <button 
+                <Button
+                  variant="secondary"
                   onClick={() => setShowBookingModal(true)}
-                  className="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200"
+                  className="w-full font-semibold"
                 >
-                  Check Availability
-                </button>
+                  Check availability
+                </Button>
                 
                 <p className="text-xs text-gray-500 text-center mt-4">
                   Free cancellation • Best price guaranteed • 24/7 support
@@ -1094,8 +1131,8 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
               {/* Contact Information */}
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-                  <Phone className="w-5 h-5 text-blue-600" />
-                  Contact Hotel Directly
+                  <Phone className="w-5 h-5 text-amber-600" />
+                  Get in Touch Directly
                 </h3>
                 <div className="space-y-3">
                   <div className="flex items-center gap-3 text-gray-700">
@@ -1111,27 +1148,30 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                     <span>{hotel.location}, Kenya</span>
                   </div>
                 </div>
-                <button className="mt-4 w-full border border-blue-600 text-blue-600 hover:bg-blue-50 py-2 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                <Button
+                  variant="secondary"
+                  className="mt-4 w-full"
+                >
                   <Send className="w-4 h-4" />
-                  Send Inquiry
-                </button>
+                  Send inquiry
+                </Button>
               </div>
 
               {/* Accessibility Badge */}
-              <div className="bg-green-50 rounded-xl p-6 border border-green-200">
+              <div className="bg-amber-50 rounded-xl p-6 border border-amber-100">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-12 h-12 rounded-full bg-green-200 flex items-center justify-center">
-                    <Shield className="w-6 h-6 text-green-700" />
+                  <div className="w-12 h-12 rounded-full bg-amber-200 flex items-center justify-center">
+                    <Shield className="w-6 h-6 text-amber-700" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-green-900">Verified Accessibility</h3>
-                    <p className="text-xs text-green-700">Jaetravel Verified</p>
+                    <h3 className="text-lg font-bold text-amber-900">Checked for Accessibility</h3>
+                    <p className="text-xs text-amber-700">Jaetravel Verified</p>
                   </div>
                 </div>
-                <p className="text-sm text-green-800 mb-3">
-                  This hotel has been verified for its accessibility features by Jaetravel Kenya&apos;s accessibility team.
+                <p className="text-sm text-amber-800 mb-3">
+                  This hotel has been checked in person for its accessibility features by Jaetravel Kenya's team.
                 </p>
-                <div className="flex items-center gap-2 text-xs text-green-700">
+                <div className="flex items-center gap-2 text-xs text-amber-700">
                   <CheckCircle className="w-3 h-3" />
                   <span>Features verified on-site</span>
                 </div>
@@ -1140,8 +1180,8 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
               {/* Best Time to Visit */}
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h3 className="text-lg font-bold mb-3 flex items-center gap-2">
-                  <Sun className="w-5 h-5 text-yellow-500" />
-                  Best Time to Visit
+                  <Sun className="w-5 h-5 text-amber-500" />
+                  When to Come
                 </h3>
                 <p className="text-sm text-gray-600">
                   {hotel.location === "Nairobi" && "June to October and January to February"}
@@ -1164,14 +1204,14 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
               <div className="bg-white rounded-xl shadow-sm p-6">
                 <h3 className="text-lg font-bold mb-3">Share This Hotel</h3>
                 <div className="flex gap-3">
-                  <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg text-sm flex items-center justify-center gap-2">
+                  <Button variant="secondary" className="flex-1">
                     <Share2 className="w-4 h-4" />
                     Share
-                  </button>
-                  <button className="flex-1 border border-gray-300 hover:bg-gray-50 py-2 rounded-lg text-sm flex items-center justify-center gap-2">
+                  </Button>
+                  <Button variant="outline" className="flex-1">
                     <Heart className="w-4 h-4" />
                     Save
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -1205,9 +1245,9 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                   <h3 className="text-3xl font-bold text-gray-900">Book {hotel.name}</h3>
                   <p className="text-gray-600">Complete the form below to check availability</p>
                 </div>
-                <button onClick={() => setShowBookingModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <Button variant="ghost" size="icon" onClick={() => setShowBookingModal(false)} aria-label="Close booking modal">
                   <X size={24} />
-                </button>
+                </Button>
               </div>
               <form onSubmit={handleBookingSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1296,9 +1336,14 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
                     <li className="flex items-center gap-2"><span className="text-green-500">✓</span> No booking fees</li>
                   </ul>
                 </div>
-                <button type="submit" className="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-lg font-bold text-lg transition-colors">
-                  Check Availability & Book Now
-                </button>
+                <Button
+                  type="submit"
+                  variant="secondary"
+                  size="lg"
+                  className="w-full font-bold text-lg"
+                >
+                  Check availability & book now
+                </Button>
                 <p className="text-center text-gray-500 text-sm">By booking, you agree to our Terms & Conditions and Privacy Policy</p>
               </form>
             </div>
@@ -1307,12 +1352,14 @@ export function AccessibleHotelClient({ hotel, accessibleRoomCount }: Accessible
 
         {/* Floating Booking Button */}
         <div className="fixed bottom-8 right-8 z-50">
-          <button 
-            onClick={() => setShowBookingModal(true)} 
+          <Button
+            variant="default"
+            size="lg"
+            onClick={() => setShowBookingModal(true)}
             className="bg-linear-to-r from-orange-500 to-red-500 text-white px-6 py-4 rounded-full font-bold text-lg shadow-2xl hover:shadow-3xl transition-all hover:scale-105"
           >
-            <span className="flex items-center gap-2"><Bed size={20} /> BOOK NOW</span>
-          </button>
+            <span className="flex items-center gap-2"><Bed size={20} /> Book now</span>
+          </Button>
         </div>
       </div>
     </>

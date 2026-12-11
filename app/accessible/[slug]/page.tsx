@@ -181,8 +181,9 @@ function generateJsonLd(hotel: NonNullable<ReturnType<typeof accessibleHotels.fi
 }
 
 // Main Server Component
-export default async function AccessibleHotelPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function AccessibleHotelPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ filter?: string }> }) {
   const { slug } = await params;
+  const { filter } = await searchParams;
   const hotel = accessibleHotels.find((h) => h.id === slug);
 
   if (!hotel) {
@@ -204,6 +205,7 @@ export default async function AccessibleHotelPage({ params }: { params: Promise<
       <AccessibleHotelClient 
         hotel={hotel} 
         accessibleRoomCount={accessibleRoomCount}
+        initialFilter={filter}
       />
     </>
   );

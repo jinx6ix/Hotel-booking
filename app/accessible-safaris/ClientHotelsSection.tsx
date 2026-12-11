@@ -6,11 +6,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   Accessibility,
-  BedDouble,
   ChevronRight,
   CheckCircle2,
-  Star,
-  Users,
   MapPin,
   X,
   ChevronLeft,
@@ -18,6 +15,7 @@ import {
   Search,
   Filter,
 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 interface Feature {
   id: string;
@@ -33,6 +31,7 @@ interface Hotel {
   location: string;
   image: string;
   rating: number;
+  price?: number;
   description: string;
   accessible: boolean;
   rooms: any[];
@@ -80,13 +79,15 @@ function ImageViewer({
       onClick={onClose}
     >
       <div className="relative max-w-[90vw] max-h-[85vh]" onClick={(e) => e.stopPropagation()}>
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={onClose}
-          className="absolute -top-12 right-0 text-white bg-black/50 hover:bg-black/70 p-3 rounded-full transition z-10"
+          className="absolute -top-12 right-0 z-10"
           aria-label="Close image viewer"
         >
           <X size={32} />
-        </button>
+        </Button>
 
         <Image
           src={images[currentIndex]}
@@ -104,20 +105,24 @@ function ImageViewer({
 
         {images.length > 1 && (
           <>
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={(e) => { e.stopPropagation(); goToPrev(); }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-4 rounded-full transition"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10"
               aria-label="Previous image"
             >
               <ChevronLeft size={32} />
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={(e) => { e.stopPropagation(); goToNext(); }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-4 rounded-full transition"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10"
               aria-label="Next image"
             >
               <ChevronRightIcon size={32} />
-            </button>
+            </Button>
           </>
         )}
       </div>
@@ -185,13 +190,15 @@ function AccessibilityModal({ hotel, onClose }: { hotel: Hotel; onClose: () => v
               <p className="text-xs md:text-sm text-gray-600">Physical disability accessibility details</p>
             </div>
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={onClose}
-            className="text-gray-600 hover:text-gray-800 p-2 rounded-full hover:bg-gray-200 transition"
+            className="z-10"
             aria-label="Close"
           >
             <X size={28} />
-          </button>
+          </Button>
         </div>
 
         {/* Sticky Tabs */}
@@ -199,17 +206,15 @@ function AccessibilityModal({ hotel, onClose }: { hotel: Hotel; onClose: () => v
           <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
             <div className="flex min-w-max px-4 md:px-6">
               {tabs.map((tab) => (
-                <button
+                <Button
                   key={tab.key}
+                  variant="ghost"
+                  size="sm"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`flex-shrink-0 px-5 py-3.5 md:px-6 md:py-4 text-sm md:text-base font-medium border-b-4 transition-all whitespace-nowrap ${
-                    activeTab === tab.key
-                      ? 'border-blue-600 text-blue-600'
-                      : 'border-transparent text-gray-600 hover:text-gray-800 hover:border-gray-300'
-                  }`}
+                  className="flex-shrink-0 px-5 py-3.5 md:px-6 md:py-4 text-sm md:text-base font-medium border-b-4 transition-all whitespace-nowrap"
                 >
                   {tab.label}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -350,86 +355,78 @@ function AccessibilityModal({ hotel, onClose }: { hotel: Hotel; onClose: () => v
 // ──────────────────────────────────────────────────────────────────────────────
 function HotelCard({ hotel }: { hotel: Hotel }) {
   const [showModal, setShowModal] = useState(false);
-  
+
   const accessibleRooms = hotel.rooms?.filter((r: any) => r.accessible) || [];
   const hasMultipleRooms = accessibleRooms.length > 1;
-  
-  // Determine correct link based on accessibility status
+
   const hotelDetailLink = hotel.accessible ? `/accessible/${hotel.id}` : `/hotels/${hotel.id}`;
 
   return (
     <>
-      <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group h-full flex flex-col">
-        <div className="relative h-56 overflow-hidden bg-gray-200 flex-shrink-0">
+      <div className="group relative rounded-3xl overflow-hidden border border-gray-200 bg-white">
+        <div className="relative h-48 overflow-hidden">
           <Image
             src={hotel.image}
-            alt={`${hotel.name} – ${hotel.accessible ? 'wheelchair accessible' : ''} hotel in ${hotel.location}`}
+            alt={`${hotel.name} – ${hotel.location}`}
             fill
-            className="object-cover group-hover:scale-110 transition duration-700"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            quality={80}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
+          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+          <div className="absolute top-4 left-4 z-10">
+            <span className="bg-white/85 backdrop-blur text-amber-800 px-3 py-1 rounded-full text-xs font-bold tracking-tight shadow-sm">
+              ${hotel.price}/night
+            </span>
+          </div>
           {hotel.accessible && (
-            <div className="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1.5 rounded-full text-sm font-bold flex items-center gap-1 shadow-lg z-10">
-              <Accessibility size={16} />
-              Wheelchair Accessible
-            </div>
-          )}
-
-          <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm font-bold text-gray-800 flex items-center gap-1 shadow-lg z-10">
-            <Star className="text-yellow-500 fill-yellow-500" size={16} />
-            {hotel.rating}
-          </div>
-
-          <div className="absolute bottom-4 left-4 bg-black/70 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-sm flex items-center gap-1 z-10">
-            <MapPin size={14} />
-            {hotel.location}, Kenya
-          </div>
-
-          {hotel.accessible && accessibleRooms.length > 0 && (
-            <div className="absolute bottom-4 right-4 bg-green-600 text-white px-3 py-1.5 rounded-full text-sm font-bold flex items-center gap-1 z-10">
-              <BedDouble size={14} />
-              {accessibleRooms.length} Accessible Room{hasMultipleRooms ? 's' : ''}
+            <div className="absolute top-4 right-4 z-10">
+              <span className="bg-white/85 backdrop-blur text-gray-900 px-3 py-1 rounded-full text-xs font-bold tracking-tight shadow-sm flex items-center gap-1">
+                <Accessibility size={12} />
+                Accessible
+              </span>
             </div>
           )}
         </div>
 
-        <div className="p-6 flex flex-col flex-grow">
-          <h3 className="text-2xl font-bold text-gray-900 mb-3 line-clamp-1">{hotel.name}</h3>
-          <p className="text-gray-600 mb-4 line-clamp-2 flex-grow">{hotel.description}</p>
+        <div className="p-4">
+          <div className="flex items-center gap-2 mb-1">
+            <MapPin size={14} className="text-amber-600 flex-shrink-0" />
+            <span className="text-sm font-medium text-gray-600">{hotel.location}</span>
+          </div>
 
-          {hotel.accessible && (
-            <button
-              onClick={() => setShowModal(true)}
-              className="w-full bg-green-600 hover:bg-green-700 text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 transition mb-5 shadow-sm hover:shadow-md"
-            >
-              <Accessibility size={18} />
-              See all features
-            </button>
-          )}
+          <h3 className="text-lg font-bold text-gray-900 mb-1 line-clamp-1 group-hover:text-amber-600 transition-colors">
+            {hotel.name}
+          </h3>
+
+          <p className="text-sm text-gray-500 mb-3 line-clamp-2 leading-relaxed">
+            {hotel.description}
+          </p>
 
           <div className="flex gap-3">
-            <Link
-              href={hotelDetailLink}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-center py-3 rounded-lg font-bold transition flex items-center justify-center gap-2"
-            >
-              View Hotel Details
-              <ChevronRight size={18} />
-            </Link>
+            <Button asChild variant="secondary" size="sm" className="flex-1">
+              <Link href={hotelDetailLink}>View hotel details</Link>
+            </Button>
             {hotel.accessible && (
-              <Link
-                href={`${hotelDetailLink}?filter=accessible`}
-                className="px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-lg font-bold transition flex items-center justify-center"
-                title="View accessible rooms only"
-              >
-                <Accessibility size={20} />
-              </Link>
+              <Button asChild variant="outline" size="sm" className="flex-1">
+                <Link href={`${hotelDetailLink}?filter=accessible`}>Accessible rooms</Link>
+              </Button>
             )}
           </div>
+
+          {hotel.accessible && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setShowModal(true)}
+              className="w-full mt-3"
+            >
+              See all accessibility features
+            </Button>
+          )}
         </div>
       </div>
 
-      {/* Accessibility Modal */}
       {showModal && (
         <AccessibilityModal
           hotel={hotel}
@@ -543,13 +540,15 @@ export default function ClientHotelsSection({ hotels }: { hotels: Hotel[] }) {
             </div>
             
             {/* Mobile Filter Toggle */}
-            <button
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => setShowFilters(!showFilters)}
-              className="md:hidden flex items-center justify-center gap-2 bg-gray-100 text-gray-700 px-6 py-3 rounded-xl font-medium"
+              className="md:hidden flex items-center justify-center gap-2"
             >
               <Filter size={18} />
-              {showFilters ? "Hide Filters" : "Show Filters"}
-            </button>
+              {showFilters ? "Hide filters" : "Show filters"}
+            </Button>
             
             {/* Destination Filter - Desktop always visible, Mobile conditional */}
             <div className={`${showFilters ? 'block' : 'hidden'} md:block w-full md:w-80`}>
@@ -578,22 +577,26 @@ export default function ClientHotelsSection({ hotels }: { hotels: Hotel[] }) {
               {searchTerm && (
                 <span className="inline-flex items-center gap-1 bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
                   Search: {searchTerm}
-                  <button onClick={() => setSearchTerm("")} className="hover:text-blue-900">
+                  <Button variant="ghost" size="icon" onClick={() => setSearchTerm("")} aria-label="Clear search">
                     <X size={14} />
-                  </button>
+                  </Button>
                 </span>
               )}
               {selectedDestination !== "all" && (
                 <span className="inline-flex items-center gap-1 bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
                   Destination: {selectedDestination}
-                  <button onClick={() => setSelectedDestination("all")} className="hover:text-blue-900">
+                  <Button variant="ghost" size="icon" onClick={() => setSelectedDestination("all")} aria-label="Clear destination">
                     <X size={14} />
-                  </button>
+                  </Button>
                 </span>
               )}
-              <button onClick={clearFilters} className="text-sm text-blue-600 hover:text-blue-700 font-medium">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={clearFilters}
+              >
                 Clear all
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -643,12 +646,14 @@ export default function ClientHotelsSection({ hotels }: { hotels: Hotel[] }) {
             <p className="text-gray-600 mb-8">
               We couldn't find any accessible hotels matching your search criteria.
             </p>
-            <button
+            <Button
+              variant="secondary"
+              size="lg"
               onClick={clearFilters}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold transition"
+              className="w-full"
             >
-              Clear Filters
-            </button>
+              Clear filters
+            </Button>
           </div>
         )}
       </div>

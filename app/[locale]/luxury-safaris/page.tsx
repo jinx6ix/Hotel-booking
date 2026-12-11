@@ -3,6 +3,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getTranslations } from "next-intl/server";
 import { Sparkles, Star, Heart } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -54,9 +55,11 @@ export default async function LuxurySafarisPage({ params }: { params: Promise<{ 
                 <Star className="w-16 h-16 text-amber-600 mx-auto mb-4" />
                 <p className="text-2xl font-bold text-gray-900 mb-2">{locale === 'es' ? "Desde" : "À partir de"}</p>
                 <p className="text-5xl font-bold text-amber-600 mb-4">$800<span className="text-lg text-gray-500">/{locale === 'es' ? 'noche' : 'nuit'}</span></p>
-                <button className="px-8 py-4 bg-amber-600 text-white rounded-full font-semibold hover:bg-amber-700 transition-colors">
-                  {locale === 'es' ? "Reservar Ahora" : "Réserver Maintenant"}
-                </button>
+                <Button
+                  className="px-8 py-4 bg-amber-600 text-white rounded-full font-semibold"
+                >
+                  {locale === 'es' ? "Reservar ahora" : "Réserver maintenant"}
+                </Button>
               </div>
             </div>
           </div>

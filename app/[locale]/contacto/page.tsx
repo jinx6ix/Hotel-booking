@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -95,9 +96,14 @@ export default async function ContactoPage() {
                     <label className="block text-sm font-medium mb-2">Mensaje</label>
                     <textarea rows={5} className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-amber-500" placeholder="¿En qué podemos ayudarte?"></textarea>
                   </div>
-                  <button type="submit" className="w-full bg-amber-600 text-white py-4 rounded-lg font-semibold hover:bg-amber-700 transition-colors">
-                    Enviar Mensaje
-                  </button>
+                  <Button
+                    type="submit"
+                    variant="secondary"
+                    size="lg"
+                    className="w-full"
+                  >
+                    Enviar mensaje
+                  </Button>
                 </form>
               </div>
             </div>

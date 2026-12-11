@@ -1,5 +1,6 @@
-import Link from "next/link"
-import { Mail, Phone, MapPin } from "lucide-react"
+import Link from "next/link";
+import { Mail, Phone, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -23,7 +24,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-bold mb-4 text-orange-400">Quick Links</h4>
+            <h4 className="font-bold mb-4 text-orange-400">Quick links</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/" className="text-gray-400 hover:text-orange-400 transition">
@@ -60,7 +61,7 @@ export function Footer() {
 
           {/* Destinations */}
           <div>
-            <h4 className="font-bold mb-4 text-orange-400">Top Destinations</h4>
+            <h4 className="font-bold mb-4 text-orange-400">Top destinations</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/destinations/maasai-mara" className="text-gray-400 hover:text-orange-400 transition">
@@ -87,7 +88,7 @@ export function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-bold mb-4 text-orange-400">Contact Us</h4>
+            <h4 className="font-bold mb-4 text-orange-400">Contact</h4>
             <div className="space-y-3 text-sm">
               <div className="flex items-start gap-2">
                 <Phone size={16} className="text-orange-400 mt-1 flex-shrink-0" />

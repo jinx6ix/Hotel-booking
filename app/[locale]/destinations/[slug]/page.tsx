@@ -9,6 +9,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { HotelCard } from "@/components/hotel-card";
 import { Calendar, MapPin, Sun, ChevronRight, Star, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -96,9 +97,11 @@ export default async function DestinationDetailPage({ params }: Props) {
                   <span className="font-semibold">{l.bestTime}</span>
                 </div>
                 <p className="text-gray-600 mb-6">{location.bestTime}</p>
-                <button className="w-full bg-amber-600 text-white py-3 rounded-lg font-semibold hover:bg-amber-700">
+                <Button
+                  className="w-full bg-amber-600 text-white py-3 rounded-lg font-semibold"
+                >
                   {l.bookNow}
-                </button>
+                </Button>
               </div>
             </div>
           </div>

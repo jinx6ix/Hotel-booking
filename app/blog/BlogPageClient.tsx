@@ -8,6 +8,7 @@ import { BlogPost } from "@/lib/blog-data";
 import { Footer } from "@/components/footer";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { Clock, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface Author {
   name: string;
@@ -74,17 +75,15 @@ export default function BlogPageClient({
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             <div className="flex flex-wrap gap-3 justify-center">
               {categories.map((cat) => (
-                <button
+                <Button
                   key={cat}
+                  variant={activeCategory === cat ? "secondary" : "outline"}
+                  size="sm"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-5 py-2.5 rounded-full font-medium text-sm transition-colors ${
-                    activeCategory === cat
-                      ? "bg-orange-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
+                  className="px-5 py-2.5 rounded-full font-medium text-sm"
                 >
                   {cat}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -130,13 +129,13 @@ export default function BlogPageClient({
 
             {/* Simple pagination placeholder */}
             <div className="flex justify-center items-center gap-6 mt-16">
-              <button className="px-6 py-3 bg-gray-200 rounded-lg font-medium disabled:opacity-50" disabled>
+              <Button variant="outline" size="sm" disabled>
                 Previous
-              </button>
+              </Button>
               <span className="font-medium text-lg">Page 1 of 3</span>
-              <button className="px-6 py-3 bg-orange-600 text-white rounded-lg font-medium hover:bg-orange-700 transition">
+              <Button variant="secondary" size="sm">
                 Next
-              </button>
+              </Button>
             </div>
           </div>
         </section>
@@ -169,12 +168,13 @@ export default function BlogPageClient({
                 className="flex-1 px-5 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500"
                 required
               />
-              <button
+              <Button
                 type="submit"
-                className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-medium transition"
+                variant="secondary"
+                size="sm"
               >
                 Subscribe
-              </button>
+              </Button>
             </form>
 
             <p className="text-sm text-gray-600 mt-4">

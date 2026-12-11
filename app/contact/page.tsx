@@ -5,7 +5,8 @@ import { Footer } from "@/components/footer"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { SchemaRenderer } from "@/components/schema-renderer"
 import { generateBreadcrumbSchema, generateOrganizationSchema } from "@/lib/schema"
-import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react"
+import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.jaetravel.com"),
@@ -130,12 +131,14 @@ export default function ContactPage() {
                 ></textarea>
               </div>
 
-              <button
+              <Button
                 type="submit"
-                className="w-full bg-orange-500 text-white py-3 rounded-lg font-bold hover:bg-orange-600 transition"
+                variant="secondary"
+                size="lg"
+                className="w-full"
               >
-                Send Message
-              </button>
+                Send message
+              </Button>
             </form>
           </div>
         </div>

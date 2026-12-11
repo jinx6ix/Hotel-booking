@@ -3,6 +3,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getTranslations } from "next-intl/server";
 import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -93,9 +94,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                     <label className="block text-sm font-medium mb-2">{locale === 'es' ? "Mensaje" : "Message"}</label>
                     <textarea rows={5} className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-amber-500" placeholder={locale === 'es' ? "¿En qué podemos ayudarte?" : "Comment pouvons-nous vous aider?"}></textarea>
                   </div>
-                  <button type="submit" className="w-full bg-amber-600 text-white py-4 rounded-lg font-semibold hover:bg-amber-700 transition-colors">
-                    {locale === 'es' ? "Enviar Mensaje" : "Envoyer"}
-                  </button>
+                  <Button
+                    type="submit"
+                    variant="secondary"
+                    size="lg"
+                    className="w-full"
+                  >
+                    {locale === 'es' ? "Enviar mensaje" : "Envoyer"}
+                  </Button>
                 </form>
               </div>
             </div>

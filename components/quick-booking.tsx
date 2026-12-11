@@ -4,6 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import { hotels, locations } from "@/lib/data"
+import { Button } from "@/components/ui/button"
 
 interface QuickBookingProps {
 
@@ -37,7 +38,7 @@ export function QuickBooking({ accessible }: QuickBookingProps) {
 
   return (
     <form onSubmit={handleBooking} className="bg-white/95 backdrop-blur rounded-lg shadow-2xl p-4 max-w-7xl">
-      <h3 className="text-xl font-bold text-gray-900 mb-4">Quick Booking</h3>
+      <h3 className="text-xl font-bold text-gray-900 mb-4">Quick booking</h3>
 
       <div className="flex flex-wrap gap-2 items-end">
         <div className="flex-1 min-w-[140px]">
@@ -153,12 +154,9 @@ export function QuickBooking({ accessible }: QuickBookingProps) {
           </select>
         </div>
 
-        <button
-          type="submit"
-          className="bg-orange-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-600 transition transform hover:scale-105 whitespace-nowrap text-sm"
-        >
-          Book Now
-        </button>
+        <Button type="submit" variant="secondary" size="lg" className="whitespace-nowrap">
+          Book now
+        </Button>
       </div>
     </form>
   )

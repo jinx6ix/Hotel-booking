@@ -4,14 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Button } from "@/components/ui/button";
 import ClientHotelsSection from "./ClientHotelsSection";
+import HeroSlider from "@/components/hero-slider";
 
 import {
   ChevronRight,
-  ExternalLink,
   Accessibility,
   Car,
-  Star,
   Users,
   BedDouble,
   ShowerHead,
@@ -19,13 +19,7 @@ import {
   Bath,
   Wind,
   Phone,
-  Mail,
-  Shield,
-  Clock,
   Home,
-  Gift,
-  Headphones,
-  CreditCard,
 } from "lucide-react";
 
 // Use your detailed accessible hotels data
@@ -328,10 +322,6 @@ const getDestinationSlug = (accessibleSlug: string): string => {
 
 
 export default function AccessibleSafarisPage() {
-  const totalAccessibleRooms = hotels.reduce(
-    (sum, h) => sum + (h.rooms?.filter((r: any) => r.accessible)?.length || 0),
-    0
-  );
   const hotelSchemas = generateHotelSchemas();
 
   return (
@@ -392,113 +382,13 @@ export default function AccessibleSafarisPage() {
           />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-blue-500/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6 border border-blue-400/30">
-              <Accessibility className="text-blue-300" size={20} />
-              <span className="text-blue-200 font-medium">Wheelchair Accessible Travel Since 2015</span>
-            </div>
-            {/* H1 - Primary Keyword */}
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight text-white drop-shadow-lg">
-              Wheelchair Accessible <span className="text-amber-300">Kenya Safaris</span>
-            </h1>
-            {/* H2 - Secondary Keyword */}
-            <h2 className="text-xl md:text-2xl text-blue-100 mb-8 drop-shadow max-w-3xl mx-auto">
-              Experience the magic of Kenya&apos;s wildlife without barriers. <strong>Adapted 4x4 vehicles</strong>,{" "}
-              <strong>wheelchair accessible hotels</strong> with roll-in showers, and trained guides for travelers with disabilities.
-            </h2>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link
-                href="#accessible-hotels"
-                className="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition shadow-xl hover:shadow-2xl flex items-center gap-2"
-              >
-                Browse Accessible Hotels
-                <ChevronRight size={20} />
-              </Link>
-              <Link
-                href="/car-hire/accessible-vehicles"
-                className="bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white border-2 border-white/30 px-8 py-4 rounded-xl font-bold text-lg transition flex items-center gap-2"
-              >
-                View Accessible Vehicles
-                <ExternalLink size={20} />
-              </Link>
-            </div>
-          </div>
-        </div>
+        <HeroSlider hotels={hotels} />
       </section>
 
-      {/* TRUST BADGES - Shopping Signals */}
-      <section className="bg-blue-50 py-6 border-y border-blue-200">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-wrap items-center justify-center gap-8">
-            <div className="flex items-center gap-3">
-              <div className="bg-green-600 text-white p-2 rounded-full">
-                <Shield size={20} />
-              </div>
-              <span className="text-sm font-medium text-gray-700">Verified Accessible Rooms</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="bg-amber-600 text-white p-2 rounded-full">
-                <Star size={20} className="fill-white" />
-              </div>
-              <span className="text-sm font-medium text-gray-700">4.9/5 from 327+ reviews</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="bg-blue-600 text-white p-2 rounded-full">
-                <Users size={20} />
-              </div>
-              <span className="text-sm font-medium text-gray-700">500+ happy guests</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="bg-purple-600 text-white p-2 rounded-full">
-                <Clock size={20} />
-              </div>
-              <span className="text-sm font-medium text-gray-700">24/7 Support</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* STATS BANNER - Shopping Enhancement */}
-      <section className="bg-white py-10 border-b">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl">
-              <div className="text-4xl font-bold text-blue-700 mb-2">{hotels.length}+</div>
-              <div className="text-gray-700 font-medium">Accessible Hotels</div>
-              <p className="text-xs text-gray-500 mt-1">Across Kenya</p>
-            </div>
-            <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl">
-              <div className="text-4xl font-bold text-green-700 mb-2">{totalAccessibleRooms}+</div>
-              <div className="text-gray-700 font-medium">Accessible Rooms</div>
-              <p className="text-xs text-gray-500 mt-1">With roll-in showers</p>
-            </div>
-            <div className="bg-gradient-to-br from-amber-50 to-amber-100 p-6 rounded-xl">
-              <div className="text-4xl font-bold text-amber-700 mb-2">{locations.length}</div>
-              <div className="text-gray-700 font-medium">Destinations</div>
-              <p className="text-xs text-gray-500 mt-1">Nairobi, Mombasa, Nakuru & more</p>
-            </div>
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl">
-              <div className="text-4xl font-bold text-purple-700 mb-2">15+</div>
-              <div className="text-gray-700 font-medium">Adapted Vehicles</div>
-              <p className="text-xs text-gray-500 mt-1">With hydraulic lifts</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SPECIAL OFFER BANNER - Shopping Enhancement */}
-      <section className="py-6 bg-gradient-to-r from-amber-500 to-orange-500">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Gift className="text-white" size={24} />
-            <p className="text-white font-medium">Special Offer: Book 7+ nights and receive complimentary wheelchair accessible airport transfer + one free game drive!</p>
-            <Link href="/contact" className="bg-white text-amber-600 px-6 py-2 rounded-full font-bold text-sm hover:bg-gray-100 transition">
-              Claim Offer →
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* HOTELS GRID SECTION - Main Hotels Component */}
+      <div id="accessible-hotels">
+        <ClientHotelsSection hotels={hotels} />
+      </div>
 
       {/* INTRODUCTORY SEO TEXT - H3 */}
       <section className="py-12 bg-white">
@@ -513,24 +403,24 @@ export default function AccessibleSafarisPage() {
         </div>
       </section>
 
-      {/* ACCESSIBILITY FEATURES GRID - H4 */}
-      <section className="py-16 bg-gray-50">
+      {/* ACCESSIBILITY FEATURES GRID */}
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h4 className="text-3xl font-bold text-center text-gray-900 mb-12">What Makes a Hotel Accessible?</h4>
+          <h4 className="text-3xl font-bold text-center text-gray-900 mb-12">What makes a hotel accessible?</h4>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Car, title: "Adapted 4x4 Vehicles", desc: "Hydraulic lifts, ramps, removable seats" },
-              { icon: ShowerHead, title: "Roll-in Showers", desc: "Zero-threshold with grab bars & seats" },
-              { icon: DoorOpen, title: "Wide Doorways", desc: "32-36 inch doorways" },
-              { icon: Bath, title: "Grab Bars", desc: "Strategically placed in bathrooms" },
-              { icon: Users, title: "Trained Guides", desc: "Staff trained in disability assistance" },
-              { icon: Wind, title: "Step-Free Pathways", desc: "Ramps and level paths" },
-              { icon: BedDouble, title: "Lowered Fixtures", desc: "Lowered beds, sinks, switches" },
-              { icon: Phone, title: "Emergency Call", desc: "Bedside and bathroom systems" },
+              { icon: Car, title: "Adapted 4x4 vehicles", desc: "Hydraulic lifts and ramps for easy boarding" },
+              { icon: ShowerHead, title: "Roll-in showers", desc: "Zero-threshold entry with grab bars" },
+              { icon: DoorOpen, title: "Wide doorways", desc: "32–36 inch clear openings" },
+              { icon: Bath, title: "Grab bars", desc: "Strategically placed in bathrooms" },
+              { icon: Users, title: "Trained guides", desc: "Staff trained in disability assistance" },
+              { icon: Wind, title: "Step-free pathways", desc: "Ramps and level paths throughout" },
+              { icon: BedDouble, title: "Lowered fixtures", desc: "Lowered beds, sinks, and switches" },
+              { icon: Phone, title: "Emergency call", desc: "Bedside and bathroom systems" },
             ].map((f, i) => (
-              <div key={i} className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition border border-gray-100">
+              <div key={i} className="bg-gray-50 p-6 rounded-3xl border border-gray-200">
                 <f.icon className="text-blue-600 mb-4" size={24} />
-                <h5 className="text-xl font-bold text-gray-900 mb-2">{f.title}</h5>
+                <h5 className="text-lg font-bold text-gray-900 mb-2">{f.title}</h5>
                 <p className="text-gray-600 text-sm">{f.desc}</p>
               </div>
             ))}
@@ -538,17 +428,17 @@ export default function AccessibleSafarisPage() {
         </div>
       </section>
 
-      {/* ACCESSIBLE DESTINATIONS SECTION - H4 */}
-      <section className="py-16 bg-white">
+      {/* ACCESSIBLE DESTINATIONS */}
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h4 className="text-3xl font-bold text-center text-gray-900 mb-12">Accessible Safari Destinations in Kenya</h4>
+          <h4 className="text-3xl font-bold text-center text-gray-900 mb-12">Accessible safari destinations in Kenya</h4>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           
             {locations.slice(0, 9).map((loc) => (
-              <div key={loc.id} className="bg-gray-50 p-6 rounded-xl border border-gray-200 hover:shadow-lg transition">
-                <h5 className="text-xl font-bold text-gray-900 mb-2">{loc.name}</h5>
+              <div key={loc.id} className="bg-white p-6 rounded-3xl border border-gray-200">
+                <h5 className="text-lg font-bold text-gray-900 mb-2">{loc.name}</h5>
                 <p className="text-gray-600 text-sm mb-4">{loc.description.substring(0, 120)}...</p>
-                <Link href={`/destinations/${getDestinationSlug(loc.slug)}`} className="text-blue-600 font-medium hover:underline flex items-center gap-1">
+                <Link href={`/destinations/${getDestinationSlug(loc.slug)}`} className="text-amber-600 font-medium hover:underline flex items-center gap-1">
                   View accessible hotels in {loc.name} <ChevronRight size={16} />
                 </Link>
               </div>
@@ -557,27 +447,17 @@ export default function AccessibleSafarisPage() {
         </div>
       </section>
 
-      {/* HOTELS GRID SECTION - Main Hotels Component */}
-      <div id="accessible-hotels">
-        <ClientHotelsSection hotels={hotels} />
-      </div>
-
-      {/* TESTIMONIALS SECTION - H4 */}
-      <section className="py-16 bg-gray-50">
+      {/* TESTIMONIALS */}
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h4 className="text-3xl font-bold text-center text-gray-900 mb-12">What Our Guests Say About Accessible Safaris</h4>
+          <h4 className="text-3xl font-bold text-center text-gray-900 mb-12">What our guests say</h4>
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { name: "Sarah L.", location: "USA", text: "The accessible room at Sarova Panafric was perfect. Roll-in shower, grab bars, and wide doorways. The adapted safari vehicle in Maasai Mara made my dream trip possible!", rating: 5 },
-              { name: "Michael T.", location: "Canada", text: "Crowne Plaza Nairobi Airport exceeded my expectations. The accessible room was spacious and well-designed. The staff were incredibly helpful with transfers.", rating: 5 },
-              { name: "Emma & James", location: "UK", text: "Ol Tukai Lodge in Amboseli was magical. The accessible room had amazing Kilimanjaro views and the staff went above and beyond to assist us.", rating: 5 },
+              { name: "Sarah L.", location: "USA", text: "The accessible room at Sarova Panafric was perfect — roll-in shower, grab bars, wide doorways. The adapted safari vehicle in Maasai Mara made my dream trip possible.", rating: 5 },
+              { name: "Michael T.", location: "Canada", text: "Crowne Plaza Nairobi Airport exceeded my expectations. Spacious accessible room, and the staff were incredibly helpful with transfers.", rating: 5 },
+              { name: "Emma & James", location: "UK", text: "Ol Tukai Lodge in Amboseli was magical. Amazing Kilimanjaro views from our accessible room, and the staff went above and beyond to assist us.", rating: 5 },
             ].map((testimonial, i) => (
-              <div key={i} className="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                <div className="flex mb-3">
-                  {Array.from({ length: testimonial.rating }).map((_, idx) => (
-                    <Star key={idx} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
-                  ))}
-                </div>
+              <div key={i} className="bg-gray-50 p-6 rounded-3xl border border-gray-200">
                 <p className="text-gray-700 mb-4 italic">"{testimonial.text}"</p>
                 <p className="font-bold text-gray-900">{testimonial.name}</p>
                 <p className="text-sm text-gray-500">{testimonial.location}</p>
@@ -587,14 +467,14 @@ export default function AccessibleSafarisPage() {
         </div>
       </section>
 
-      {/* FAQ SECTION - H4 */}
-      <section className="py-16 bg-white">
+      {/* FAQ */}
+      <section className="py-20 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h4 className="text-3xl font-bold text-center text-gray-900 mb-12">Frequently Asked Questions About Accessible Safaris</h4>
+          <h4 className="text-3xl font-bold text-center text-gray-900 mb-12">Frequently asked questions about accessible safaris</h4>
           <div className="space-y-4">
             {faqItems.slice(0, 6).map((faq, i) => (
-              <details key={i} className="bg-gray-50 p-6 rounded-xl border border-gray-200" open={i === 0}>
-                <summary className="font-bold text-lg text-gray-900 cursor-pointer hover:text-blue-600 transition">
+              <details key={i} className="bg-white p-6 rounded-3xl border border-gray-200" open={i === 0}>
+                <summary className="font-bold text-lg text-gray-900 cursor-pointer hover:text-amber-600 transition">
                   {faq.question}
                 </summary>
                 <p className="mt-3 text-gray-700">{faq.answer}</p>
@@ -604,26 +484,21 @@ export default function AccessibleSafarisPage() {
         </div>
       </section>
 
-      {/* FINAL CTA SECTION */}
-      <section className="bg-gradient-to-br from-blue-900 to-blue-800 text-white py-16">
+      {/* FINAL CTA */}
+      <section className="py-20 bg-blue-900 text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h4 className="text-3xl md:text-4xl font-bold mb-6">Ready to Plan Your Accessible Kenya Safari?</h4>
+          <h4 className="text-3xl md:text-4xl font-bold mb-6">Ready to plan your accessible Kenya safari?</h4>
           <p className="text-xl mb-8 opacity-90">Free consultation • Customized itineraries • Best rate guarantee</p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/contact" className="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition flex items-center gap-2">
-              <Phone size={20} />
-              Contact Our Accessible Travel Experts
-            </Link>
-            <Link href="/car-hire/accessible-vehicles" className="bg-white/10 border-2 border-white/30 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold text-lg transition flex items-center gap-2">
-              <Car size={20} />
-              View Accessible Vehicles
-            </Link>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Button asChild variant="secondary" size="lg">
+              <Link href="/contact">Contact our accessible travel experts</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link href="/car-hire/accessible-vehicles">View accessible vehicles</Link>
+            </Button>
           </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm">
-            <span className="flex items-center gap-2"><CreditCard size={16} /> Secure Booking</span>
-            <span className="flex items-center gap-2"><Shield size={16} /> Best Price Guarantee</span>
-            <span className="flex items-center gap-2"><Headphones size={16} /> 24/7 Support</span>
-            <span className="flex items-center gap-2"><Mail size={16} /> info@jaetravel.co.ke</span>
+          <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm opacity-80">
+            <span className="flex items-center gap-2"><Phone size={16} /> info@jaetravel.co.ke</span>
             <span className="flex items-center gap-2"><Phone size={16} /> +254 726 485 228</span>
           </div>
         </div>

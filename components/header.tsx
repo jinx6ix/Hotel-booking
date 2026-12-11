@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { Menu, X, Search } from "lucide-react"
 import { SearchComponent } from "./search-component"
+import { Button } from "@/components/ui/button"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -38,7 +39,9 @@ export function Header() {
               Home
             </Link>
             <div className="relative group">
-              <button className="text-black hover:text-orange-300 font-medium transition" title="Destinations">Destinations</button>
+              <Button variant="ghost" size="sm" title="Destinations">
+                Destinations
+              </Button>
               <div className="absolute left-0 mt-0 w-48 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                 {locations.map((loc) => (
                   <Link
@@ -66,21 +69,29 @@ export function Header() {
             <Link href="/faq" className="text-black hover:text-orange-300 font-medium transition">
               FAQ
             </Link>
-            <button onClick={() => setShowSearch(!showSearch)} className="text-black hover:text-orange-300 transition" title="Search">
-              <Search size={20} />
-            </button>
-            <Link
-              href="/contact"
-              className="bg-orange-500 text-black px-6 py-2 rounded-lg hover:bg-orange-600 transition font-medium"
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setShowSearch(!showSearch)}
+              title="Search"
+              aria-label="Search"
             >
-              Book
-            </Link>
+              <Search size={20} />
+            </Button>
+          <Button asChild variant="secondary" className="font-medium">
+            <Link href="/contact">Book now</Link>
+          </Button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-white hover:text-orange-300">
+          <Button
+            onClick={() => setIsOpen(!isOpen)}
+            variant="ghost"
+            size="icon"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+          >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          </Button>
         </div>
 
         {/* Search Bar */}
@@ -138,12 +149,9 @@ export function Header() {
             >
               FAQ
             </Link>
-            <Link
-              href="/contact"
-              className="block mx-4 mt-2 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition font-medium text-center"
-            >
-              Book Now
-            </Link>
+            <Button asChild variant="secondary" className="w-full text-center font-medium">
+              <Link href="/contact">Book now</Link>
+            </Button>
           </div>
         )}
       </nav>

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { TrendingUp, Clock, Flame, ArrowUp, Search, Star, MapPin, Sparkles, Heart, Users } from "lucide-react";
 import { hotels } from "@/lib/data";
+import { Button } from "@/components/ui/button";
 
 interface TrendingTerm {
   term: string;
@@ -53,7 +54,7 @@ export function PopularSearchesEnhanced() {
   }, []);
 
   const categories = [
-    { id: "all", name: "All Trends", icon: <TrendingUp size={16} /> },
+    { id: "all", name: "All trends", icon: <TrendingUp size={16} /> },
     { id: "destinations", name: "Destinations", icon: <MapPin size={16} /> },
     { id: "experiences", name: "Experiences", icon: <Star size={16} /> },
     { id: "amenities", name: "Amenities", icon: <Sparkles size={16} /> },
@@ -73,10 +74,10 @@ export function PopularSearchesEnhanced() {
         >
           <div className="inline-flex items-center gap-2 bg-amber-100 px-4 py-2 rounded-full mb-4">
             <Flame className="text-amber-600" size={18} />
-            <span className="text-amber-800 font-semibold text-sm">Trending Now</span>
+            <span className="text-amber-800 font-semibold text-sm">Trending now</span>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Trending Searches</h2>
-          <p className="text-lg text-gray-600">Discover what travelers are searching for</p>
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">Trending searches</h2>
+          <p className="text-lg text-gray-600">What other travelers are looking for</p>
         </motion.div>
 
         <motion.div
@@ -86,38 +87,38 @@ export function PopularSearchesEnhanced() {
           className="flex flex-wrap justify-center gap-2 mb-8"
         >
           {categories.map((cat) => (
-            <button
+            <Button
               key={cat.id}
+              variant={activeCategory === cat.id ? "secondary" : "outline"}
+              size="sm"
               onClick={() => setActiveCategory(cat.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
-                activeCategory === cat.id ? "bg-amber-600 text-white" : "bg-white text-gray-700 border border-gray-200 hover:bg-amber-50"
-              }`}
+              className="flex items-center gap-2"
             >
               {cat.icon}
               {cat.name}
-            </button>
+            </Button>
           ))}
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredTerms.map((term, i) => (
-            <motion.button
-              key={term.term}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              onClick={() => router.push(`/hotels/search?q=${encodeURIComponent(term.term)}`)}
-              className="w-full bg-white p-4 rounded-xl border border-gray-200 hover:border-amber-300 hover:shadow-md transition-all text-left group"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="p-2 bg-amber-100 rounded-lg text-amber-700">{term.icon}</span>
-                  <div>
-                    <h3 className="font-medium text-gray-900 group-hover:text-amber-700">{term.term}</h3>
-                    <p className="text-xs text-gray-500">{term.count} properties</p>
-                  </div>
+          <motion.button
+            key={term.term}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.08 }}
+            onClick={() => router.push(`/hotels/search?q=${encodeURIComponent(term.term)}`)}
+            className="w-full bg-white p-4 rounded-xl border border-gray-200 hover:border-amber-300 hover:shadow-md transition-all text-left group"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="p-2 bg-amber-100 rounded-lg text-amber-700">{term.icon}</span>
+                <div>
+                  <h3 className="font-medium text-gray-900 group-hover:text-amber-700">{term.term}</h3>
+                  <p className="text-xs text-gray-500">{term.count} places</p>
                 </div>
+              </div>
                 <span className="flex items-center gap-1 text-xs font-bold text-green-600">
                   <ArrowUp size={12} /> {term.trendValue}%
                 </span>

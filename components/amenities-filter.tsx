@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import type { Hotel } from "@/lib/data";
 import { Wifi, UtensilsCrossed, Sparkles, ChevronDown, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface AmenitiesFilterProps {
   hotels: Hotel[];
@@ -45,8 +46,8 @@ export function AmenitiesFilter({ hotels }: AmenitiesFilterProps) {
         transition={{ duration: 0.5 }}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       >
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-4">Filter by Amenities</h2>
-        <p className="text-lg text-center text-gray-600 mb-8">Find exactly what you&apos;re looking for</p>
+        <h2 className="text-3xl font-bold text-center text-gray-900 mb-4">Filter by amenities</h2>
+        <p className="text-lg text-center text-gray-600 mb-8">Find what you're looking for</p>
 
         <div className="flex flex-wrap justify-center gap-3 mb-8">
           {displayedAmenities.map((amenity, i) => {
@@ -73,15 +74,17 @@ export function AmenitiesFilter({ hotels }: AmenitiesFilterProps) {
         </div>
 
         <div className="flex flex-col items-center gap-4">
-          <button
+          <Button
+            variant="outline"
+            size="sm"
             onClick={() => setShowAll(!showAll)}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-white border border-gray-200 text-gray-700 font-medium hover:border-amber-500 hover:text-amber-600 transition-colors"
+            className="flex items-center gap-2"
           >
-            <span>{showAll ? "Show Less" : `Show All ${sortedAmenities.length} Amenities`}</span>
+            <span>{showAll ? "Show less" : `Show all ${sortedAmenities.length} amenities`}</span>
             <motion.div animate={{ rotate: showAll ? 180 : 0 }}>
               <ChevronDown className="w-5 h-5" />
             </motion.div>
-          </button>
+          </Button>
         </div>
       </motion.div>
     </section>

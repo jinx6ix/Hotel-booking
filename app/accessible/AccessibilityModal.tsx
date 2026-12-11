@@ -10,6 +10,7 @@ import {
   ChevronLeft, ChevronRight, X, ArrowRight, Phone,
 } from "lucide-react";
 import type { Hotel } from "@/lib/accessible";
+import { Button } from "@/components/ui/button";
 
 interface AccessibilityModalProps {
   hotel: Hotel;
@@ -53,14 +54,16 @@ function ImageViewer({
       onClick={onClose}
     >
       <div className="relative max-w-[90vw] max-h-[85vh]" onClick={(e) => e.stopPropagation()}>
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={onClose}
-          className="absolute -top-12 right-0 text-white bg-black/50 hover:bg-black/70 p-3 rounded-full transition z-10"
+          className="absolute -top-12 right-0 z-10"
           aria-label="Close image viewer"
           title="Close"
         >
           <X size={32} />
-        </button>
+        </Button>
         <Image
           src={images[currentIndex]}
           alt={`${hotelName} accessibility photo ${currentIndex + 1}`}
@@ -74,22 +77,26 @@ function ImageViewer({
         </div>
         {images.length > 1 && (
           <>
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={(e) => { e.stopPropagation(); goToPrev(); }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-4 rounded-full transition"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10"
               aria-label="Previous image"
               title="Previous"
             >
               <ChevronLeft size={32} />
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={(e) => { e.stopPropagation(); goToNext(); }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-4 rounded-full transition"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10"
               aria-label="Next image"
               title="Next"
             >
               <ChevronRight size={32} />
-            </button>
+            </Button>
           </>
         )}
       </div>
@@ -225,14 +232,16 @@ export function AccessibilityModal({ hotel, onClose }: AccessibilityModalProps) 
               </div>
             </div>
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={onClose}
-            className="text-gray-600 hover:text-gray-800 p-2 rounded-full hover:bg-gray-200 transition"
             aria-label="Close modal"
             title="Close"
+            className="z-10"
           >
             <X size={28} />
-          </button>
+          </Button>
         </div>
 
         {/* Tabs - Fixed below header */}
@@ -244,25 +253,23 @@ export function AccessibilityModal({ hotel, onClose }: AccessibilityModalProps) 
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const hasContent = (
-                hotel.accessibilityFeatures?.some(f => f.category === tab.key) || 
+                hotel.accessibilityFeatures?.some(f => f.category === tab.key) ||
                 hasImagesForCategory(hotel.accessibilityImages, tab.key)
               );
               return (
-                <button
+                <Button
                   key={tab.key}
+                  variant="ghost"
+                  size="sm"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`flex-shrink-0 flex items-center gap-2 px-5 py-3.5 md:px-6 md:py-4 text-sm md:text-base font-medium border-b-4 transition-all whitespace-nowrap ${
-                    activeTab === tab.key
-                      ? 'border-blue-600 text-blue-600'
-                      : 'border-transparent text-gray-600 hover:text-gray-800 hover:border-gray-300'
-                  }`}
+                  className="flex-shrink-0 flex items-center gap-2 px-5 py-3.5 md:px-6 md:py-4 text-sm md:text-base font-medium border-b-4 transition-all whitespace-nowrap"
                   aria-label={`View ${tab.label} accessibility features`}
                 >
                   <Icon size={18} /> {tab.label}
                   {hasContent && activeTab !== tab.key && (
                     <span className="w-2 h-2 bg-green-500 rounded-full" aria-hidden="true"></span>
                   )}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -425,20 +432,20 @@ export function AccessibilityModal({ hotel, onClose }: AccessibilityModalProps) 
               Our team can provide additional details about accessibility features at this property.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link
-                href={`/contact?hotel=${encodeURIComponent(hotel.name)}&subject=Accessibility%20Inquiry`}
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
-              >
-                Contact Accessibility Team
-                <ArrowRight size={14} />
-              </Link>
-              <Link
-                href={`/hotels/${hotel.id}`}
-                className="inline-flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition"
-              >
-                View Hotel Details
-                <ChevronRight size={14} />
-              </Link>
+              <Button asChild variant="secondary" size="sm">
+                <Link
+                  href={`/contact?hotel=${encodeURIComponent(hotel.name)}&subject=Accessibility%20Inquiry`}
+                >
+                  Contact accessibility team
+                  <ArrowRight size={14} />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <Link href={`/hotels/${hotel.id}`}>
+                  View hotel details
+                  <ChevronRight size={14} />
+                </Link>
+              </Button>
             </div>
           </div>
         </div>

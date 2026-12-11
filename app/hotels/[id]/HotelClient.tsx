@@ -60,6 +60,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import dynamic from 'next/dynamic';
+import { Button } from "@/components/ui/button";
 
 // Dynamically import the map component (reduces bundle size)
 const MapWithNoSSR = dynamic(() => import('@/components/Map'), {
@@ -352,13 +353,15 @@ function HotelVideo({ videoUrl, videoEmbedUrl, hotelName, hotelImage }: HotelVid
       ) : (
         <div className="relative rounded-2xl overflow-hidden bg-black aspect-video">
           {renderVideo()}
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setShowVideo(false)}
-            className="absolute top-4 right-4 bg-black/70 text-white p-2 rounded-full hover:bg-black/90 transition backdrop-blur-sm z-10"
+            className="absolute top-4 right-4 z-10"
             aria-label="Close video"
           >
             <X size={20} />
-          </button>
+          </Button>
         </div>
       )}
     </div>
@@ -427,17 +430,15 @@ function AccessibilitySection({ accessibilityFeatures, accessibilityImages, hote
       <div className="border-b px-6 pt-4">
         <div className="flex gap-2 overflow-x-auto pb-2">
           {categories.map(category => (
-            <button
+            <Button
               key={category.id}
+              variant="ghost"
+              size="sm"
               onClick={() => setActiveCategory(category.id)}
-              className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
-                activeCategory === category.id
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
+              className="px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors"
             >
               {category.name}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -503,12 +504,13 @@ function AccessibilitySection({ accessibilityFeatures, accessibilityImages, hote
             )}
           </div>
           {Object.keys(accessibilityImages).length > 4 && (
-            <button
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => setShowAllImages(!showAllImages)}
-              className="mt-4 text-blue-600 font-semibold hover:text-blue-700 transition-colors"
             >
-              {showAllImages ? 'Show Less' : `View All ${Object.keys(accessibilityImages).length} Accessibility Photos`}
-            </button>
+              {showAllImages ? 'Show less' : `View all ${Object.keys(accessibilityImages).length} accessibility photos`}
+            </Button>
           )}
         </div>
       )}
@@ -562,20 +564,24 @@ function RoomImageCarousel({ images, roomType, className = "" }: RoomImageCarous
         
         {displayImages.length > 1 && (
           <>
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={prevImage}
-              className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/70 text-white p-2 rounded-full hover:bg-black/90 transition backdrop-blur-sm"
+              className="absolute left-2 top-1/2 -translate-y-1/2 z-10"
               aria-label="Previous room image"
             >
               <ChevronLeft size={20} />
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={nextImage}
-              className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/70 text-white p-2 rounded-full hover:bg-black/90 transition backdrop-blur-sm"
+              className="absolute right-2 top-1/2 -translate-y-1/2 z-10"
               aria-label="Next room image"
             >
               <ChevronRight size={20} />
-            </button>
+            </Button>
           </>
         )}
       </div>
@@ -583,14 +589,12 @@ function RoomImageCarousel({ images, roomType, className = "" }: RoomImageCarous
       {displayImages.length > 1 && (
         <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
           {displayImages.map((_, index) => (
-            <button
+            <Button
               key={index}
+              variant="ghost"
+              size="sm"
               onClick={() => goToImage(index)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === currentImageIndex 
-                  ? "bg-white scale-110" 
-                  : "bg-white/50 hover:bg-white/70"
-              }`}
+              className="w-3 h-3 p-0 min-w-[auto]"
               aria-label={`View room image ${index + 1}`}
             />
           ))}
@@ -738,36 +742,32 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
       <nav className="bg-white border-b sticky top-0 z-50 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex space-x-8">
-            <button
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => {
                 setRoomFilter("normal");
                 scrollToSection("rooms");
               }}
-              className={`py-4 px-2 border-b-2 font-medium text-sm transition-colors flex items-center gap-2 ${
-                roomFilter === "normal"
-                  ? "border-orange-500 text-orange-600"
-                  : "border-transparent text-gray-600 hover:text-gray-900"
-              }`}
+              className="py-4 px-2 border-b-2 font-medium text-sm transition-colors flex items-center gap-2 whitespace-nowrap"
             >
               <Bed size={18} />
-              Standard Rooms
-            </button>
+              Standard rooms
+            </Button>
 
             {hasAccessibleRooms && (
-              <button
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={() => {
                   setRoomFilter("accessible");
                   scrollToSection("rooms");
                 }}
-                className={`py-4 px-2 border-b-2 font-medium text-sm transition-colors flex items-center gap-2 ${
-                  roomFilter === "accessible"
-                    ? "border-orange-500 text-orange-600"
-                    : "border-transparent text-gray-600 hover:text-gray-900"
-                }`}
+                className="py-4 px-2 border-b-2 font-medium text-sm transition-colors flex items-center gap-2 whitespace-nowrap"
               >
                 <Accessibility size={18} />
                 Accessible Rooms ({hotel.accessibleRoomCount || 0})
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -778,30 +778,26 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex space-x-8 overflow-x-auto">
             {["overview", "rooms", "location", "amenities", "policy", "reviews"].map((section) => (
-              <button
+              <Button
                 key={section}
+                variant="ghost"
+                size="sm"
                 onClick={() => scrollToSection(section as keyof typeof sectionRefs)}
-                className={`py-4 px-2 border-b-2 font-medium text-sm capitalize whitespace-nowrap transition-colors ${
-                  activeSection === section
-                    ? "border-orange-500 text-orange-600"
-                    : "border-transparent text-gray-600 hover:text-gray-900"
-                }`}
+                className="py-4 px-2 border-b-2 font-medium text-sm capitalize whitespace-nowrap transition-colors"
               >
                 {section}
-              </button>
+              </Button>
             ))}
             {hotel.accessible && hotel.accessibilityFeatures && (
-              <button
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={() => scrollToSection("accessibility")}
-                className={`py-4 px-2 border-b-2 font-medium text-sm capitalize whitespace-nowrap transition-colors flex items-center gap-2 ${
-                  activeSection === "accessibility"
-                    ? "border-orange-500 text-orange-600"
-                    : "border-transparent text-gray-600 hover:text-gray-900"
-                }`}
+                className="py-4 px-2 border-b-2 font-medium text-sm capitalize whitespace-nowrap transition-colors flex items-center gap-2"
               >
                 <Accessibility size={18} />
                 Accessibility
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -834,12 +830,14 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
                 </div>
               </div>
             </div>
-            <button
+            <Button
+              variant="secondary"
+              size="lg"
               onClick={() => setShowBookingModal(true)}
-              className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold text-lg transition-colors shadow-lg hover:shadow-xl"
+              className="shadow-lg"
             >
-              Book Now from ${hotel.price}/night
-            </button>
+              Book now from ${hotel.price}/night
+            </Button>
           </div>
         </div>
       </div>
@@ -877,10 +875,14 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
                 </div>
               </div>
             ))}
-            <button onClick={() => setShowGallery(true)} className="col-span-2 md:col-span-1 bg-linear-to-r from-orange-500 to-amber-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold hover:from-orange-600 hover:to-amber-600 transition-all duration-300 p-6">
+            <Button
+              variant="secondary"
+              onClick={() => setShowGallery(true)}
+              className="col-span-2 md:col-span-1 flex flex-col items-center justify-center font-semibold p-6"
+            >
               <span className="text-2xl mb-2">+{Math.max(0, hotel.gallery.length - 6)}</span>
-              <span>View All Photos</span>
-            </button>
+              <span>View all photos</span>
+            </Button>
           </div>
         </div>
       </section>
@@ -900,9 +902,14 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
                   </div>
                 ))}
               </div>
-              <button onClick={() => setShowMoreFacilities(true)} className="mt-6 text-orange-600 font-semibold hover:text-orange-700 transition-colors flex items-center gap-2">
-                View All {hotel.amenities.length} Facilities <ChevronRight size={18} />
-              </button>
+              <Button
+                variant="secondary"
+                onClick={() => setShowMoreFacilities(true)}
+                className="mt-6 flex items-center gap-2"
+              >
+                View all {hotel.amenities.length} facilities
+                <ChevronRight size={18} />
+              </Button>
             </div>
 
             {/* Location Card */}
@@ -923,9 +930,13 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
                   </div>
                 ))}
               </div>
-              <button onClick={() => setShowMap(true)} className="mt-6 bg-white text-orange-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors w-full">
-                <span className="flex items-center justify-center gap-2"><MapPin size={20} /> Show Interactive Map</span>
-              </button>
+              <Button
+                variant="secondary"
+                onClick={() => setShowMap(true)}
+                className="mt-6 px-6 py-3 rounded-lg font-semibold w-full"
+              >
+                <span className="flex items-center justify-center gap-2"><MapPin size={20} /> Show interactive map</span>
+              </Button>
             </div>
 
             {/* Contact Card */}
@@ -957,9 +968,15 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
                   <span className="text-lg font-bold">{hotel.rating}/5</span>
                   <span className="text-gray-500">({reviews.length} reviews)</span>
                 </div>
-                <button onClick={() => scrollToSection("reviews")} className="text-orange-600 font-semibold hover:text-orange-700 transition-colors flex items-center gap-2">
-                  Read Guest Reviews <ChevronRight size={18} />
-                </button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => scrollToSection("reviews")}
+                  className="flex items-center gap-2"
+                >
+                  Read guest reviews
+                  <ChevronRight size={18} />
+                </Button>
               </div>
             </div>
           </div>
@@ -967,9 +984,9 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
       </section>
 
       {/* ==================== OVERVIEW SECTION ==================== */}
-      <section ref={sectionRefs.overview} className="py-16 bg-white">
+      <section ref={sectionRefs.overview} className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-8 text-gray-900">Hotel Overview</h2>
+          <h2 className="text-3xl font-bold mb-8 text-gray-900">About {hotel.name}</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div className="space-y-6">
               <p className="text-lg text-gray-700 leading-relaxed">{hotel.description}</p>
@@ -982,35 +999,35 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
                 ))}
               </div>
             </div>
-            <div className="bg-gray-50 p-8 rounded-2xl">
-              <h3 className="text-2xl font-bold mb-6 text-gray-900">Quick Facts</h3>
+            <div className="bg-gray-50 p-8 rounded-3xl">
+              <h3 className="text-xl font-bold mb-6 text-gray-900">Good to know</h3>
               <div className="space-y-4">
                 <div className="flex justify-between py-3 border-b">
-                  <span className="font-medium text-gray-700">Hotel Category</span>
-                  <span className="font-semibold text-gray-900">{hotel.rating}-Star Luxury</span>
+                  <span className="font-medium text-gray-600">Category</span>
+                  <span className="font-semibold text-gray-900">{hotel.rating}-star lodge</span>
                 </div>
                 <div className="flex justify-between py-3 border-b">
-                  <span className="font-medium text-gray-700">Location</span>
+                  <span className="font-medium text-gray-600">Location</span>
                   <span className="font-semibold text-gray-900">{hotel.location}, Kenya</span>
                 </div>
                 <div className="flex justify-between py-3 border-b">
-                  <span className="font-medium text-gray-700">Total Rooms</span>
+                  <span className="font-medium text-gray-600">Rooms</span>
                   <span className="font-semibold text-gray-900">{hotel.rooms.length}</span>
                 </div>
                 {hasAccessibleRooms && (
                   <div className="flex justify-between py-3 border-b">
-                    <span className="font-medium text-gray-700">Accessible Rooms</span>
-                    <span className="font-semibold text-blue-600">{hotel.rooms.filter(r => r.accessible).length} Available</span>
+                    <span className="font-medium text-gray-600">Accessible rooms</span>
+                    <span className="font-semibold text-blue-600">{hotel.rooms.filter(r => r.accessible).length} available</span>
                   </div>
                 )}
                 <div className="flex justify-between py-3 border-b">
-                  <span className="font-medium text-gray-700">Starting Price</span>
+                  <span className="font-medium text-gray-600">From</span>
                   <span className="font-semibold text-orange-600">${hotel.price}/night</span>
                 </div>
                 {hotel.accessible && (
                   <div className="flex justify-between py-3 border-b">
-                    <span className="font-medium text-gray-700">Accessibility</span>
-                    <span className="font-semibold text-green-600 flex items-center gap-1"><Accessibility size={16} /> Wheelchair Accessible</span>
+                    <span className="font-medium text-gray-600">Accessibility</span>
+                    <span className="font-semibold text-green-600 flex items-center gap-1">Wheelchair accessible</span>
                   </div>
                 )}
               </div>
@@ -1119,18 +1136,20 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
                             <p className="text-sm text-gray-500">Includes taxes, fees, and breakfast</p>
                           </div>
                           <div className="flex gap-3">
-                            <button
+                            <Button
+                              variant="secondary"
                               onClick={() => { setBookingForm({...bookingForm, roomType: room.type}); setShowBookingModal(true); }}
-                              className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+                              className="px-8 py-3 rounded-lg font-semibold"
                             >
-                              Book Now
-                            </button>
-                            <button
+                              Book now
+                            </Button>
+                            <Button
+                              variant="outline"
                               onClick={() => alert(`More details about ${room.type}`)}
-                              className="bg-white border-2 border-orange-500 text-orange-500 hover:bg-orange-50 px-6 py-3 rounded-lg font-semibold transition-colors"
+                              className="border-2 border-orange-500 text-orange-500 hover:bg-orange-50 px-6 py-3 rounded-lg font-semibold"
                             >
                               Details
-                            </button>
+                            </Button>
                           </div>
                         </div>
                       </div>
@@ -1150,9 +1169,12 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
                     : "Please check back later or contact us directly for availability."}
                 </p>
                 {roomFilter === "accessible" && (
-                  <button onClick={() => setRoomFilter("normal")} className="text-orange-600 font-semibold hover:text-orange-700 transition-colors">
-                    View Standard Rooms Instead
-                  </button>
+                  <Button
+                    variant="ghost"
+                    onClick={() => setRoomFilter("normal")}
+                  >
+                    View standard rooms instead
+                  </Button>
                 )}
               </div>
             </div>
@@ -1161,17 +1183,17 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
       </section>
 
       {/* ==================== AMENITIES SECTION ==================== */}
-      <section ref={sectionRefs.amenities} className="py-16 bg-white">
+      <section ref={sectionRefs.amenities} className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-10 text-gray-900">Hotel Amenities</h2>
+          <h2 className="text-3xl font-bold mb-10 text-gray-900">What's here</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {hotel.amenities.map((amenity, index) => (
-              <div key={index} className="bg-gray-50 p-6 rounded-xl hover:bg-orange-50 transition-colors group border border-gray-200">
+              <div key={index} className="bg-gray-50 p-6 rounded-3xl border border-gray-200">
                 <div className="flex flex-col items-center text-center">
-                  <div className="mb-4 text-gray-600 group-hover:text-orange-600 transition-colors">
+                  <div className="mb-4 text-gray-500">
                     {amenityIcons[amenity] || <Wifi size={32} />}
                   </div>
-                  <span className="font-medium text-gray-800 group-hover:text-gray-900">{amenity}</span>
+                  <span className="font-medium text-gray-700">{amenity}</span>
                 </div>
               </div>
             ))}
@@ -1180,27 +1202,33 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
       </section>
 
       {/* ==================== LOCATION & MAP SECTION ==================== */}
-      <section ref={sectionRefs.location} className="py-16 bg-gray-50">
+      <section ref={sectionRefs.location} className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-8 text-gray-900">Location & Map</h2>
+          <h2 className="text-3xl font-bold mb-8 text-gray-900">Getting here</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <div className="bg-white p-8 rounded-2xl shadow-lg mb-8">
-                <h3 className="text-2xl font-bold mb-6 text-gray-900">{hotel.name} Location</h3>
+              <div className="bg-white p-8 rounded-3xl mb-8">
+                <h3 className="text-xl font-bold mb-6 text-gray-900">{hotel.name}</h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <MapPin className="text-orange-500 mt-1" size={20} />
-                    <div><p className="font-semibold text-gray-800">Address</p><p className="text-gray-600">{hotel.address}</p></div>
+                    <MapPin className="text-orange-600 mt-1" size={20} />
+                    <div>
+                      <p className="font-medium text-gray-700">Address</p>
+                      <p className="text-gray-600">{hotel.address}</p>
+                    </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Car className="text-blue-500 mt-1" size={20} />
-                    <div><p className="font-semibold text-gray-800">Transportation</p><p className="text-gray-600">Easy access to public transport and major highways</p></div>
+                    <Car className="text-blue-600 mt-1" size={20} />
+                    <div>
+                      <p className="font-medium text-gray-700">Getting around</p>
+                      <p className="text-gray-600">Easy access to public transport and major highways</p>
+                    </div>
                   </div>
                 </div>
               </div>
               {location?.attractions && location.attractions.length > 0 && (
-                <div className="bg-white p-8 rounded-2xl shadow-lg">
-                  <h3 className="text-2xl font-bold mb-6 text-gray-900">Nearby Attractions</h3>
+                <div className="bg-white p-8 rounded-3xl mb-8">
+                  <h3 className="text-xl font-bold mb-6 text-gray-900">Nearby attractions</h3>
                   <div className="space-y-4">
                     {location.attractions.map((attraction, index) => (
                       <div key={index} className="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-lg transition-colors">
@@ -1214,14 +1242,18 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
                 </div>
               )}
             </div>
-            <div className="bg-white p-8 rounded-2xl shadow-lg">
+            <div className="bg-white p-8 rounded-3xl">
               <div className="h-[500px] rounded-xl overflow-hidden">
                 <MapWithNoSSR center={hotelCoords} zoom={15} markers={[{ position: hotelCoords, title: hotel.name }]} className="w-full h-full rounded-lg" />
               </div>
               <div className="mt-6 space-y-3">
-                <button onClick={() => setShowMap(true)} className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2">
-                  <Globe size={20} /> Open Full Screen Map
-                </button>
+                <Button
+                  variant="secondary"
+                  onClick={() => setShowMap(true)}
+                  className="w-full py-3 rounded-lg font-semibold flex items-center justify-center gap-2"
+                >
+                  <Globe size={20} /> Open full screen map
+                </Button>
                 <a href={`https://maps.google.com/?q=${hotelCoords.lat},${hotelCoords.lng}`} target="_blank" rel="noopener noreferrer" className="block text-center text-orange-600 font-semibold hover:text-orange-700 transition-colors">
                   Get Directions on Google Maps →
                 </a>
@@ -1288,12 +1320,18 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
       {/* Gallery Modal */}
       {showGallery && (
         <div className="fixed inset-0 bg-black/95 z-100 flex items-center justify-center p-4">
-          <button onClick={() => setShowGallery(false)} className="absolute top-4 right-4 text-white hover:text-gray-300 bg-black/50 p-2 rounded-full"><X size={32} /></button>
-          <button onClick={() => setGalleryIndex((prev) => (prev - 1 + hotel.gallery.length + 1) % (hotel.gallery.length + 1))} className="absolute left-4 text-white hover:text-gray-300 bg-black/50 p-3 rounded-full"><ChevronLeft size={32} /></button>
+          <Button variant="ghost" size="icon" onClick={() => setShowGallery(false)} aria-label="Close gallery">
+            <X size={32} />
+          </Button>
+          <Button variant="ghost" size="icon" onClick={() => setGalleryIndex((prev) => (prev - 1 + hotel.gallery.length + 1) % (hotel.gallery.length + 1))} aria-label="Previous image">
+            <ChevronLeft size={32} />
+          </Button>
           <div className="relative max-w-7xl max-h-[90vh]">
             <Image src={galleryIndex === 0 ? hotel.image : hotel.gallery[galleryIndex - 1]} alt={`${hotel.name} gallery ${galleryIndex + 1}`} width={1200} height={800} className="max-w-full max-h-[80vh] object-contain" priority />
           </div>
-          <button onClick={() => setGalleryIndex((prev) => (prev + 1) % (hotel.gallery.length + 1))} className="absolute right-4 text-white hover:text-gray-300 bg-black/50 p-3 rounded-full"><ChevronRight size={32} /></button>
+          <Button variant="ghost" size="icon" onClick={() => setGalleryIndex((prev) => (prev + 1) % (hotel.gallery.length + 1))} aria-label="Next image">
+            <ChevronRight size={32} />
+          </Button>
           <p className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white text-lg">{galleryIndex + 1} / {hotel.gallery.length + 1}</p>
         </div>
       )}
@@ -1303,7 +1341,9 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
         <div className="fixed inset-0 bg-black/95 z-100 flex flex-col">
           <div className="bg-white p-4 flex justify-between items-center">
             <h3 className="text-2xl font-bold text-gray-900">{hotel.name} Location</h3>
-            <button onClick={() => setShowMap(false)} className="p-2 hover:bg-gray-100 rounded-lg"><X size={24} /></button>
+            <Button variant="ghost" size="icon" onClick={() => setShowMap(false)} aria-label="Close map">
+              <X size={24} />
+            </Button>
           </div>
           <div className="flex-1 relative">
             <MapWithNoSSR center={hotelCoords} zoom={16} markers={[{ position: hotelCoords, title: hotel.name }]} className="w-full h-full" />
@@ -1327,7 +1367,9 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
           <div className="bg-white rounded-2xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-8">
               <h3 className="text-3xl font-bold text-gray-900">All Hotel Facilities</h3>
-              <button onClick={() => setShowMoreFacilities(false)} className="p-2 hover:bg-gray-100 rounded-lg"><X size={24} /></button>
+              <Button variant="ghost" size="icon" onClick={() => setShowMoreFacilities(false)} aria-label="Close facilities">
+                <X size={24} />
+              </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {hotel.amenities.map((amenity, i) => (
@@ -1347,7 +1389,9 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
           <div className="bg-white rounded-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-8">
               <div><h3 className="text-3xl font-bold text-gray-900">Book {hotel.name}</h3><p className="text-gray-600">Complete the form below to check availability</p></div>
-              <button onClick={() => setShowBookingModal(false)} className="p-2 hover:bg-gray-100 rounded-lg"><X size={24} /></button>
+              <Button variant="ghost" size="icon" onClick={() => setShowBookingModal(false)} aria-label="Close booking modal">
+                <X size={24} />
+              </Button>
             </div>
             <form onSubmit={handleBookingSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1361,7 +1405,14 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
               <div><label className="block text-sm font-medium text-gray-700 mb-2">Your Email</label><input type="email" value={bookingForm.userEmail} onChange={(e) => setBookingForm({...bookingForm, userEmail: e.target.value})} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" required placeholder="you@example.com" /></div>
               <div><label className="block text-sm font-medium text-gray-700 mb-2">Room Type</label><select value={bookingForm.roomType} onChange={(e) => setBookingForm({...bookingForm, roomType: e.target.value})} className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" required><option value="">Select Room Type</option>{hotel.rooms.map(room => (<option key={room.id} value={room.type}>{room.type} - ${room.price}/night</option>))}</select></div>
               <div className="bg-orange-50 p-6 rounded-xl"><h4 className="font-bold text-gray-900 mb-2">Best Rate Guarantee</h4><ul className="space-y-2 text-gray-700"><li className="flex items-center gap-2"><span className="text-green-500">✓</span> Lowest price available</li><li className="flex items-center gap-2"><span className="text-green-500">✓</span> Free cancellation</li><li className="flex items-center gap-2"><span className="text-green-500">✓</span> Complimentary breakfast</li><li className="flex items-center gap-2"><span className="text-green-500">✓</span> No booking fees</li></ul></div>
-              <button type="submit" className="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-lg font-bold text-lg transition-colors">Check Availability & Book Now</button>
+              <Button
+                type="submit"
+                variant="secondary"
+                size="lg"
+                className="w-full font-bold text-lg"
+              >
+                Check availability & book now
+              </Button>
               <p className="text-center text-gray-500 text-sm">By booking, you agree to our Terms & Conditions and Privacy Policy</p>
             </form>
           </div>
@@ -1370,9 +1421,14 @@ export default function HotelClient({ hotel, location }: HotelClientProps) {
 
       {/* Floating Booking Button */}
       <div className="fixed bottom-8 right-8 z-50">
-        <button onClick={() => setShowBookingModal(true)} className="bg-linear-to-r from-orange-500 to-red-500 text-white px-6 py-4 rounded-full font-bold text-lg shadow-2xl hover:shadow-3xl transition-all hover:scale-105">
-          <span className="flex items-center gap-2"><Bed size={20} /> BOOK NOW</span>
-        </button>
+        <Button
+          variant="default"
+          size="lg"
+          onClick={() => setShowBookingModal(true)}
+          className="bg-linear-to-r from-orange-500 to-red-500 text-white px-6 py-4 rounded-full font-bold text-lg shadow-2xl hover:shadow-3xl transition-all hover:scale-105"
+        >
+          <span className="flex items-center gap-2"><Bed size={20} /> Book now</span>
+        </Button>
       </div>
     </>
   );
