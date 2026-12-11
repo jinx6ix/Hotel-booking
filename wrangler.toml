@@ -1,5 +1,4 @@
-name = "hotel-booking"
-main = ".open-next/worker.js"
+name = 'hotel-booking'
 compatibility_date = "2026-12-10"
 compatibility_flags = ["nodejs_compat"]
 
