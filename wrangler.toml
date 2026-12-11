@@ -1,6 +1,8 @@
-name = 'hotel-booking'
+name = "hotel-booking"
+main = ".open-next/worker.js"
 compatibility_date = "2026-12-10"
 compatibility_flags = ["nodejs_compat"]
+upload_source_maps = true
 
 [assets]
 directory = ".open-next/assets"
