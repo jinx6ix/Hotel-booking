@@ -20,7 +20,7 @@
 # cloudflare / opennext build output
 /.open-next/
 
-# production
+# production   
 /build
 
 # misc
