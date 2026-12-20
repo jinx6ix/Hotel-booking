@@ -7,8 +7,8 @@ upload_source_maps = true
 [vars]
 R2_ACCOUNT_ID = "c99c20d94dabd5f1b7a35c6c1fc791ec"
 R2_BUCKET_NAME = "jae-images"
-R2_PUBLIC_DOMAIN = "https://jae-images.c99c20d94dabd5f1b7a35c6c1fc791ec.r2.cloudflarestorage.com"
-NEXT_PUBLIC_R2_PUBLIC_DOMAIN = "https://jae-images.c99c20d94dabd5f1b7a35c6c1fc791ec.r2.cloudflarestorage.com"
+R2_PUBLIC_DOMAIN = "https://images.jaetravel.co.ke"
+NEXT_PUBLIC_R2_PUBLIC_DOMAIN = "https://images.jaetravel.co.ke"
 SMTP_HOST = "mail.jaetravel.co.ke"
 SMTP_PORT = "465"
 SMTP_USER = "info@jaetravel.co.ke"
