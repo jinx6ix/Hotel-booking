@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { getImageUrl } from "@/lib/image-loader";
 import { 
  Star, 
  MapPin, 
@@ -67,96 +68,138 @@ const rentalSchema = {
 
 // Vehicle fleet data with direct links to jaetravel.co.ke
 const vehicleFleet = [
- {
- id: "toyota-landcruiser",
- name: "Toyota Land Cruiser (Pop-up Roof)",
- seats: 7,
- transmission: "Automatic",
- fuel: "Diesel",
- price: 180,
- features: ["Pop-up roof for game viewing", "Fridge", "AC", "Roof tent option", "Winch", "Dual battery", "GPS"],
- image: "/vehicles/land-cruiser.jpg",
- ideal: "Best for serious safari enthusiasts",
- rating: 4.9,
- reviews: 156,
- co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/toyota-landcruiser",
- icon: <Truck className="w-5 h-5" />
- },
- {
- id: "toyota-prado",
- name: "Toyota Land Cruiser Prado",
- seats: 7,
- transmission: "Automatic",
- fuel: "Diesel",
- price: 220,
- features: ["Luxury interior", "AC", "Fridge", "Premium sound", "Leather seats", "GPS", "Roof tent"],
- image: "/vehicles/prado.jpg",
- ideal: "Luxury self-drive safaris",
- rating: 4.9,
- reviews: 112,
- co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/toyota-prado",
- icon: <Crown className="w-5 h-5" />
- },
- {
- id: "luxury-roof-top-camping",
- name: "Luxury Roof Top Camping Vehicle",
- seats: 5,
- transmission: "Manual/Auto",
- fuel: "Diesel",
- price: 250,
- features: ["Integrated roof top tent", "Camping equipment included", "Kitchen setup", "Fridge", "AC", "Dual battery"],
- image: "/vehicles/roof-top-camping.jpg",
- ideal: "Ultimate self-drive camping safari",
- rating: 4.8,
- reviews: 89,
- co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/luxury-roof-top-camping",
- icon: <Tent className="w-5 h-5" />
- },
- {
- id: "photography-converted",
- name: "Photography Converted Vehicle",
- seats: 5,
- transmission: "Manual",
- fuel: "Diesel",
- price: 280,
- features: ["Swivel seats", "Camera mounts", "Pop-up roof", "Bean bags", "Equipment storage", "Charging stations"],
- image: "/vehicles/photography.jpg",
- ideal: "Wildlife photographers & filmmakers",
- rating: 5.0,
- reviews: 67,
- co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/photography-converted-vehicle",
- icon: <Camera className="w-5 h-5" />
- },
- {
- id: "wheelchair-accessible",
- name: "Wheelchair Accessible Vehicle",
- seats: 5,
- transmission: "Automatic",
- fuel: "Diesel",
- price: 300,
- features: ["Hydraulic lift", "Ramp access", "Wheelchair tie-downs", "Pop-up roof", "Wide doors", "Removable seats"],
- image: "/vehicles/accessible.jpg",
- ideal: "Wheelchair accessible safaris",
- rating: 4.9,
- reviews: 78,
- co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/wheelchair-accessible-vehicle",
- icon: <Accessibility className="w-5 h-5" />
- },
- {
- id: "family-safari-minivan",
- name: "Family Safari Minivan",
- seats: 9,
- transmission: "Manual",
- fuel: "Diesel",
- price: 150,
- features: ["Spacious interior", "AC", "Child seats available", "Luggage space", "Pop-up roof", "Entertainment system"],
- image: "/vehicles/minivan.jpg",
- ideal: "Families & group transfers",
- rating: 4.7,
- reviews: 94,
- co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/family-safari-minivan",
- icon: <UsersRound className="w-5 h-5" />
- }
+  {
+    id: "toyota-landcruiser",
+    name: "Toyota Land Cruiser (Pop-up Roof)",
+    seats: 7,
+    transmission: "Automatic",
+    fuel: "Diesel",
+    price: 180,
+    features: ["Pop-up roof for game viewing", "Fridge", "AC", "Roof tent option", "Winch", "Dual battery", "GPS"],
+    image: "/car-hire/toyota-landcruiser.jpg",
+    heroImage: "/car-hire/hero-toyota-landcruiser-mara.jpg",
+    gallery: [
+      "/car-hire/toyota-landcruiser-front.jpg",
+      "/car-hire/toyota-landcruiser-popup-roof.jpg",
+      "/car-hire/toyota-landcruiser-interior.jpg",
+      "/car-hire/toyota-landcruiser-mara-view.jpg",
+    ],
+    ideal: "Best for serious safari enthusiasts",
+    rating: 4.9,
+    reviews: 156,
+    co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/toyota-landcruiser",
+    icon: <Truck className="w-5 h-5" />
+  },
+  {
+    id: "toyota-prado",
+    name: "Toyota Land Cruiser Prado",
+    seats: 7,
+    transmission: "Automatic",
+    fuel: "Diesel",
+    price: 220,
+    features: ["Luxury interior", "AC", "Fridge", "Premium sound", "Leather seats", "GPS", "Roof tent"],
+    image: "/car-hire/toyota-prado.jpg",
+    heroImage: "/car-hire/hero-toyota-prado-amboseli.jpg",
+    gallery: [
+      "/car-hire/toyota-prado-exterior.jpg",
+      "/car-hire/toyota-prado-luxury-interior.jpg",
+      "/car-hire/toyota-prado-amboseli-view.jpg",
+      "/car-hire/toyota-prado-rear.jpg",
+    ],
+    ideal: "Luxury self-drive safaris",
+    rating: 4.9,
+    reviews: 112,
+    co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/toyota-prado",
+    icon: <Crown className="w-5 h-5" />
+  },
+  {
+    id: "luxury-roof-top-camping",
+    name: "Luxury Roof Top Camping Vehicle",
+    seats: 5,
+    transmission: "Manual/Auto",
+    fuel: "Diesel",
+    price: 250,
+    features: ["Integrated roof top tent", "Camping equipment included", "Kitchen setup", "Fridge", "AC", "Dual battery"],
+    image: "/car-hire/luxury-roof-top-camping.jpg",
+    heroImage: "/car-hire/hero-roof-top-camping-tsavo.jpg",
+    gallery: [
+      "/car-hire/roof-top-camping-tent.jpg",
+      "/car-hire/roof-top-camping-kitchen.jpg",
+      "/car-hire/roof-top-camping-tsavo-sunset.jpg",
+      "/car-hire/roof-top-camping-interior.jpg",
+    ],
+    ideal: "Ultimate self-drive camping safari",
+    rating: 4.8,
+    reviews: 89,
+    co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/luxury-roof-top-camping",
+    icon: <Tent className="w-5 h-5" />
+  },
+  {
+    id: "photography-converted",
+    name: "Photography Converted Vehicle",
+    seats: 5,
+    transmission: "Manual",
+    fuel: "Diesel",
+    price: 280,
+    features: ["Swivel seats", "Camera mounts", "Pop-up roof", "Bean bags", "Equipment storage", "Charging stations"],
+    image: "/car-hire/photography-converted.jpg",
+    heroImage: "/car-hire/hero-photography-mara.jpg",
+    gallery: [
+      "/car-hire/photography-swivel-seats.jpg",
+      "/car-hire/photography-camera-mounts.jpg",
+      "/car-hire/photography-bean-bags.jpg",
+      "/car-hire/photography-mara-lion.jpg",
+    ],
+    ideal: "Wildlife photographers & filmmakers",
+    rating: 5.0,
+    reviews: 67,
+    co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/photography-converted-vehicle",
+    icon: <Camera className="w-5 h-5" />
+  },
+  {
+    id: "wheelchair-accessible",
+    name: "Wheelchair Accessible Vehicle",
+    seats: 5,
+    transmission: "Automatic",
+    fuel: "Diesel",
+    price: 300,
+    features: ["Hydraulic lift", "Ramp access", "Wheelchair tie-downs", "Pop-up roof", "Wide doors", "Removable seats"],
+    image: "/car-hire/wheelchair-accessible.jpg",
+    heroImage: "/car-hire/hero-wheelchair-accessible-nakuru.jpg",
+    gallery: [
+      "/car-hire/wheelchair-accessible-lift.jpg",
+      "/car-hire/wheelchair-accessible-ramp.jpg",
+      "/car-hire/wheelchair-accessible-interior.jpg",
+      "/car-hire/wheelchair-accessible-nakuru-view.jpg",
+    ],
+    ideal: "Wheelchair accessible safaris",
+    rating: 4.9,
+    reviews: 78,
+    co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/wheelchair-accessible-vehicle",
+    icon: <Accessibility className="w-5 h-5" />
+  },
+  {
+    id: "family-safari-minivan",
+    name: "Family Safari Minivan",
+    seats: 9,
+    transmission: "Manual",
+    fuel: "Diesel",
+    price: 150,
+    features: ["Spacious interior", "AC", "Child seats available", "Luggage space", "Pop-up roof", "Entertainment system"],
+    image: "/car-hire/family-safari-minivan.jpg",
+    heroImage: "/car-hire/hero-minivan-nakuru.jpg",
+    gallery: [
+      "/car-hire/minivan-exterior.jpg",
+      "/car-hire/minivan-interior-seats.jpg",
+      "/car-hire/minivan-nakuru-flamingos.jpg",
+      "/car-hire/minivan-family-group.jpg",
+    ],
+    ideal: "Families & group transfers",
+    rating: 4.7,
+    reviews: 94,
+    co2keLink: "https://www.jaetravel.co.ke/vehicle-hire/family-safari-minivan",
+    icon: <UsersRound className="w-5 h-5" />
+  }
 ];
 
 export default function SafariVehicleHirePage() {
@@ -275,15 +318,26 @@ export default function SafariVehicleHirePage() {
  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
  {vehicleFleet.map((vehicle) => (
  <div key={vehicle.id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition border border-gray-100">
- <div className="relative h-56">
+ <div className="relative h-64">
  <Image
- src={vehicle.image}
+ src={getImageUrl(vehicle.heroImage || vehicle.image)}
  alt={vehicle.name}
  fill
  className="object-cover"
  />
  <div className="absolute top-3 right-3 bg-green-600 text-white px-3 py-1.5 rounded-full text-sm font-bold">
  ${vehicle.price}/day
+ </div>
+ {/* Gallery thumbnails */}
+ <div className="absolute bottom-0 left-0 right-0 p-2 bg-black/50 flex gap-1 overflow-x-auto">
+ {vehicle.gallery.map((img, i) => (
+ <img
+ key={i}
+ src={getImageUrl(img)}
+ alt={`${vehicle.name} gallery ${i + 1}`}
+ className="w-10 h-10 object-cover rounded opacity-60 hover:opacity-100 transition cursor-pointer"
+ />
+ ))}
  </div>
  </div>
  <div className="p-6">
