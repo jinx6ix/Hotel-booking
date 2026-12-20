@@ -1,15 +1,13 @@
-
-[vars]
-SMTP_HOST = "mail.jaetravel.co.ke"
-SMTP_PORT = "465"
-SMTP_USER = "info@jaetravel.co.ke"
-
-
 name = "hotel-booking"
 main = ".open-next/worker.js"
 compatibility_date = "2026-12-10"
 compatibility_flags = ["nodejs_compat"]
 upload_source_maps = true
+
+[vars]
+SMTP_HOST = "mail.jaetravel.co.ke"
+SMTP_PORT = "465"
+SMTP_USER = "info@jaetravel.co.ke"
 
 [assets]
 directory = ".open-next/assets"
