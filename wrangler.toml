@@ -11,5 +11,8 @@ compatibility_date = "2026-12-10"
 compatibility_flags = ["nodejs_compat"]
 upload_source_maps = true
 
+[assets]
+directory = ".open-next/assets"
+
 [observability]
 enabled = true
