@@ -3,232 +3,213 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { MapPin, Calendar, Users } from "lucide-react";
+import { MapPin, Calendar, Users, Search } from "lucide-react";
 import { locations } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 
 export function SearchBar() {
-  const router = useRouter();
-  const [searchParams, setSearchParams] = useState({
-    destination: '',
-    checkIn: '',
-    checkOut: '',
-    adults: 2,
-    children: 0
-  });
-  
-  const [dateError, setDateError] = useState("");
+ const router = useRouter();
+ const [searchParams, setSearchParams] = useState({
+ destination: '',
+ checkIn: '',
+ checkOut: '',
+ adults: 2,
+ children: 0
+ });
+ 
+ const [dateError, setDateError] = useState("");
 
-  // Get today's date in YYYY-MM-DD format for min date attributes
-  const today = new Date().toISOString().split('T')[0];
-  
-  // Calculate max date (1 year from today)
-  const nextYear = new Date();
-  nextYear.setFullYear(nextYear.getFullYear() + 1);
-  const maxDate = nextYear.toISOString().split('T')[0];
+ // Get today's date in YYYY-MM-DD format for min date attributes
+ const today = new Date().toISOString().split('T')[0];
+ 
+ // Calculate max date (1 year from today)
+ const nextYear = new Date();
+ nextYear.setFullYear(nextYear.getFullYear() + 1);
+ const maxDate = nextYear.toISOString().split('T')[0];
 
-  // Validate dates whenever they change
-  useEffect(() => {
-    if (searchParams.checkIn && searchParams.checkOut) {
-      if (searchParams.checkOut < searchParams.checkIn) {
-        setDateError('Check-out date must be after check-in date');
-      } else {
-        setDateError('');
-      }
-    } else {
-      setDateError('');
-    }
-  }, [searchParams.checkIn, searchParams.checkOut]);
+ // Validate dates whenever they change
+ useEffect(() => {
+ if (searchParams.checkIn && searchParams.checkOut) {
+ if (searchParams.checkOut < searchParams.checkIn) {
+ setDateError('Check-out date must be after check-in date');
+ } else {
+ setDateError('');
+ }
+ } else {
+ setDateError('');
+ }
+ }, [searchParams.checkIn, searchParams.checkOut]);
 
-  const handleDestinationChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSearchParams(prev => ({ ...prev, destination: e.target.value }));
-  };
+ const handleDestinationChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+ setSearchParams(prev => ({ ...prev, destination: e.target.value }));
+ };
 
-  const handleCheckInChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchParams(prev => ({ ...prev, checkIn: e.target.value }));
-  };
+ const handleCheckInChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+ setSearchParams(prev => ({ ...prev, checkIn: e.target.value }));
+ };
 
-  const handleCheckOutChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchParams(prev => ({ ...prev, checkOut: e.target.value }));
-  };
+ const handleCheckOutChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+ setSearchParams(prev => ({ ...prev, checkOut: e.target.value }));
+ };
 
-  const handleGuestsChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const value = e.target.value;
-    const match = value.match(/(\d+)\s*Adults?,\s*(\d+)\s*Children?/);
-    if (match) {
-      setSearchParams(prev => ({
-        ...prev,
-        adults: parseInt(match[1]),
-        children: parseInt(match[2])
-      }));
-    }
-  };
+ const handleGuestsChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+ const value = e.target.value;
+ const match = value.match(/(\d+)\s*Adults?,\s*(\d+)\s*Children?/);
+ if (match) {
+ setSearchParams(prev => ({
+ ...prev,
+ adults: parseInt(match[1]),
+ children: parseInt(match[2])
+ }));
+ }
+ };
 
-  const handleSearch = () => {
-    if (searchParams.checkIn && searchParams.checkOut && searchParams.checkOut < searchParams.checkIn) {
-      setDateError("Check-out must be after check-in");
-      return;
-    }
+ const handleSearch = () => {
+ if (searchParams.checkIn && searchParams.checkOut && searchParams.checkOut < searchParams.checkIn) {
+ setDateError("Check-out must be after check-in");
+ return;
+ }
 
-    // Build query string
-    const params = new URLSearchParams();
-    if (searchParams.destination) params.append('destination', searchParams.destination);
-    if (searchParams.checkIn) params.append('checkIn', searchParams.checkIn);
-    if (searchParams.checkOut) params.append('checkOut', searchParams.checkOut);
-    if (searchParams.adults) params.append('adults', searchParams.adults.toString());
-    if (searchParams.children) params.append('children', searchParams.children.toString());
+ // Build query string
+ const params = new URLSearchParams();
+ if (searchParams.destination) params.append('destination', searchParams.destination);
+ if (searchParams.checkIn) params.append('checkIn', searchParams.checkIn);
+ if (searchParams.checkOut) params.append('checkOut', searchParams.checkOut);
+ if (searchParams.adults) params.append('adults', searchParams.adults.toString());
+ if (searchParams.children) params.append('children', searchParams.children.toString());
 
-    // Navigate to search results
-    router.push(`/hotels/search?${params.toString()}`);
-  };
+ // Navigate to search results
+ router.push(`/hotels/search?${params.toString()}`);
+ };
 
-  // Generate guest options dynamically
-  const guestOptions = [];
-  for (let adults = 1; adults <= 6; adults++) {
-    for (let children = 0; children <= 4; children++) {
-      if (adults === 1 && children === 0) {
-        guestOptions.push({
-          value: `1 Adult, 0 Children`,
-          label: "1 adult"
-        });
-      } else {
-        guestOptions.push({
-          value: `${adults} Adults, ${children} Children`,
-          label: `${adults} Adult${adults > 1 ? 's' : ''}${children > 0 ? `, ${children} Child${children > 1 ? 'ren' : ''}` : ''}`
-        });
-      }
-    }
-  }
+ // Generate guest options dynamically
+ const guestOptions = [];
+ for (let adults = 1; adults <= 6; adults++) {
+ for (let children = 0; children <= 4; children++) {
+ if (adults === 1 && children === 0) {
+ guestOptions.push({
+ value: `1 Adult, 0 Children`,
+ label: "1 adult"
+ });
+ } else {
+ guestOptions.push({
+ value: `${adults} Adults, ${children} Children`,
+ label: `${adults} Adult${adults > 1 ? 's' : ''}${children > 0 ? `, ${children} Child${children > 1 ? 'ren' : ''}` : ''}`
+ });
+ }
+ }
+ }
 
-  return (
-    <section className="bg-white border border-gray-200 rounded-3xl p-4 md:p-6">
-      <div className="grid md:grid-cols-4 gap-4">
-        {/* Destination */}
-        <div className="relative">
-          <label htmlFor="destination" className="block text-sm font-medium text-gray-700 mb-2">
-            Where are you going?
-          </label>
-          <div className="relative">
-            <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-            <select
-              id="destination"
-              value={searchParams.destination}
-              onChange={handleDestinationChange}
-              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 appearance-none bg-white text-gray-900 font-medium"
-            >
-              <option value="">Any destination</option>
-              {locations.map(location => (
-                <option key={location.id} value={location.slug}>
-                  {location.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
+ return (
+ <section className="bg-white border border-gray-200 rounded-3xl p-4 md:p-6">
+ <div className="grid md:grid-cols-4 gap-4">
+ {/* Destination */}
+ <div className="relative">
+ <label htmlFor="destination" className="block text-sm font-medium text-gray-700 mb-2">
+ Where are you going?
+ </label>
+ <div className="relative">
+ <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+ <select
+ id="destination"
+ value={searchParams.destination}
+ onChange={handleDestinationChange}
+ className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 appearance-none bg-white text-gray-900 font-medium"
+ >
+ <option value="">Any destination</option>
+ {locations.map(location => (
+ <option key={location.id} value={location.slug}>
+ {location.name}
+ </option>
+ ))}
+ </select>
+ </div>
+ </div>
 
-        {/* Check-in */}
-        <div className="relative">
-          <label htmlFor="check-in" className="block text-sm font-medium text-gray-700 mb-2">
-            Check-in
-          </label>
-          <div className="relative">
-            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-            <input
-              id="check-in"
-              type="date"
-              min={today}
-              max={maxDate}
-              value={searchParams.checkIn}
-              onChange={handleCheckInChange}
-              className="w-full pl-10 pr-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-gray-800 font-medium"
-            />
-          </div>
-        </div>
+ {/* Check-in */}
+ <div className="relative">
+ <label htmlFor="check-in" className="block text-sm font-medium text-gray-700 mb-2">
+ Check-in
+ </label>
+ <div className="relative">
+ <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+ <input
+ id="check-in"
+ type="date"
+ min={today}
+ max={maxDate}
+ value={searchParams.checkIn}
+ onChange={handleCheckInChange}
+ className="w-full pl-10 pr-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-gray-800 font-medium"
+ />
+ </div>
+ </div>
 
-        {/* Check-out */}
-        <div className="relative">
-          <label htmlFor="check-out" className="block text-sm font-medium text-gray-700 mb-2">
-            Check-out
-          </label>
-          <div className="relative">
-            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-            <input
-              id="check-out"
-              type="date"
-              min={searchParams.checkIn || today}
-              max={maxDate}
-              value={searchParams.checkOut}
-              onChange={handleCheckOutChange}
-              className={`w-full pl-10 pr-4 py-3.5 border rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-gray-800 font-medium ${
-                dateError ? 'border-red-300 bg-red-50' : 'border-gray-300'
-              }`}
-            />
-          </div>
-          {dateError && (
-            <p className="text-red-500 text-xs mt-1 absolute">{dateError}</p>
-          )}
-        </div>
+ {/* Check-out */}
+ <div className="relative">
+ <label htmlFor="check-out" className="block text-sm font-medium text-gray-700 mb-2">
+ Check-out
+ </label>
+ <div className="relative">
+ <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+ <input
+ id="check-out"
+ type="date"
+ min={searchParams.checkIn || today}
+ max={maxDate}
+ value={searchParams.checkOut}
+ onChange={handleCheckOutChange}
+ className={`w-full pl-10 pr-4 py-3.5 border rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-gray-800 font-medium ${
+ dateError ? 'border-red-300 bg-red-50' : 'border-gray-300'
+ }`}
+ />
+ </div>
+ {dateError && (
+ <p className="text-red-500 text-xs mt-1 absolute">{dateError}</p>
+ )}
+ </div>
 
-        {/* Guests */}
-        <div className="relative">
-          <label htmlFor="guests" className="block text-sm font-medium text-gray-700 mb-2">
-            Guests
-          </label>
-          <div className="relative">
-            <Users className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-            <select
-              id="guests"
-              value={`${searchParams.adults} Adults, ${searchParams.children} Children`}
-              onChange={handleGuestsChange}
-              className="w-full pl-10 pr-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 appearance-none bg-white text-gray-800 font-medium"
-            >
-              {guestOptions.map(option => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </div>
+ {/* Guests */}
+ <div className="relative">
+ <label htmlFor="guests" className="block text-sm font-medium text-gray-700 mb-2">
+ Guests
+ </label>
+ <div className="relative">
+ <Users className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+ <select
+ id="guests"
+ value={`${searchParams.adults} Adults, ${searchParams.children} Children`}
+ onChange={handleGuestsChange}
+ className="w-full pl-10 pr-4 py-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 appearance-none bg-white text-gray-800 font-medium"
+ >
+ {guestOptions.map(option => (
+ <option key={option.value} value={option.value}>
+ {option.label}
+ </option>
+ ))}
+ </select>
+ </div>
+ </div>
+ </div>
 
-        {dateError && (
-          <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
-            <p className="text-red-600 text-sm">{dateError}</p>
-          </div>
-        )}
+ {dateError && (
+ <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+ <p className="text-red-600 text-sm">{dateError}</p>
+ </div>
+ )}
 
-        <div className="mt-6 flex justify-center md:justify-end">
-          <Button
-            onClick={handleSearch}
-            disabled={!!dateError}
-            variant="secondary"
-            size="lg"
-            className="w-full md:w-auto"
-          >
-            <SearchIcon size={22} />
-            Find places to stay
-          </Button>
-        </div>
-      </section>
-    );
-}
-
-function SearchIcon({ size }: { size: number }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      className={`w-${size} h-${size} shrink-0`}
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-      />
-    </svg>
-  );
+ <div className="mt-6 flex justify-center md:justify-end">
+ <Button
+ onClick={handleSearch}
+ disabled={!!dateError}
+ variant="secondary"
+ size="lg"
+ className="w-full md:w-auto"
+ >
+ <Search size={22} />
+ Find places to stay
+ </Button>
+ </div>
+ </section>
+ );
 }

@@ -1,412 +1,412 @@
 {
-  "Navigation": {
-    "home": "Home",
-    "hotels": "Hotels",
-    "destinations": "Destinations",
-    "carHire": "Car Hire",
-    "about": "About Us",
-    "contact": "Contact",
-    "faq": "FAQ",
-    "blog": "Blog",
-    "luxurySafaris": "Luxury Safaris",
-    "safariLodges": "Safari Lodges",
-    "safariCamps": "Safari Camps",
-    "accessibleSafaris": "Accessible Safaris",
-    "safariVehicles": "Safari Vehicles",
-    "bookNow": "Book my trip",
-    "search": "Search",
-    "menu": "Menu",
-    "closeMenu": "Close Menu"
-  },
-  "Home": {
-    "hero": {
-      "title": "Kenya Safari Tours & Hotel Bookings",
-      "subtitle": "Experience authentic Kenya hotel-based tours across 9 incredible destinations. Explore Maasai Mara, Amboseli, Nairobi & more with lovely places to stay.",
-      "cta": "Find my safari"
-    },
-    "search": {
-      "title": "Find Your Perfect Safari",
-      "destination": "Destination",
-      "checkIn": "Check-in",
-      "checkOut": "Check-out",
-      "guests": "Guests",
-      "search": "Find hotels",
-      "selectDestination": "Select destination",
-      "anyDestination": "Any Destination"
-    },
-    "featured": {
-      "title": "Featured Destinations",
-      "viewAll": "See all destinations",
-      "safariPackages": "Safari Packages",
-      "hotelsCount": "hotels available"
-    },
-    "safariTypes": {
-      "title": "Safari Experiences",
-      "luxury": "Luxury Safaris",
-      "budget": "Budget Safaris",
-      "family": "Family Safaris",
-      "honeymoon": "Honeymoon",
-      "photography": "Photography",
-      "accessible": "Accessible",
-      "options": "options"
-    },
-    "featuredHotels": {
-      "title": "Featured Hotels & Lodges",
-      "viewAll": "See all hotels",
-      "perNight": "per night",
-      "bookDirect": "Book direct"
-    },
-    "cta": {
-      "title": "Ready for Your Safari Adventure?",
-      "subtitle": "Book your dream Kenya safari today",
-      "button": "Get in touch",
-      "whyBook": "Why Book With Us"
-    },
-    "trustBadges": {
-      "travelers": "Travelers",
-      "since": "Since 2012",
-      "rating": "Rating",
-      "reviews": "Based on reviews",
-      "secure": "100% Secure",
-      "bookWithConfidence": "Book with confidence",
-      "experts": "Expert Guides",
-      "localExperts": "Local experts"
-    },
-    "whyChoose": {
-      "title": "Why Choose Jaetravel",
-      "localExpertise": "Local Expertise",
-      "localExpertiseDesc": "Born and raised in Kenya, our guides know every corner of this beautiful country.",
-      "bestPrices": "Best Prices",
-      "bestPricesDesc": "Direct booking means no middleman fees. Best rates guaranteed.",
-      "support24": "24/7 Support",
-      "support24Desc": "We're always here for you, before, during and after your safari.",
-      "secureBooking": "Secure Booking",
-      "secureBookingDesc": "Your payment and personal data are always protected."
-    }
-  },
-  "Common": {
-    "bookNow": "Book now",
-    "viewDetails": "See details",
-    "learnMore": "Read more",
-    "perNight": "per night",
-    "perPerson": "per person",
-    "rating": "Rating",
-    "reviews": "reviews",
-    "guests": "Guests",
-    "nights": "nights",
-    "adults": "Adults",
-    "children": "Children",
-    "search": "Search",
-    "filter": "Filter",
-    "sort": "Sort",
-    "price": "Price",
-    "amenities": "Amenities",
-    "location": "Location",
-    "description": "Description",
-    "rooms": "Rooms",
-    "amenitiesLabel": "Amenities",
-    "reviewsLabel": "Reviews",
-    "photos": "Photos",
-    "map": "Map",
-    "contact": "Contact",
-    "email": "Email",
-    "phone": "Phone",
-    "address": "Address",
-    "checkIn": "Check-in",
-    "checkOut": "Check-out",
-    "freeCancellation": "Free Cancellation",
-    "breakfastIncluded": "Breakfast Included",
-    "wifi": "Free WiFi",
-    "parking": "Free Parking",
-    "pool": "Swimming Pool",
-    "spa": "Spa",
-    "restaurant": "Restaurant",
-    "gym": "Fitness Center",
-    "airportTransfer": "Airport Transfer",
-    "loading": "Loading",
-    "noResults": "Nothing matched your search",
-    "error": "Something went wrong",
-    "from": "From",
-    "includes": "Includes",
-    "viewOnMap": "View on Map",
-    "getDirections": "Get Directions",
-    "share": "Share",
-    "print": "Print"
-  },
-  "Hotels": {
-    "title": "Hotels in Kenya",
-    "subtitle": "Find the perfect hotel for your safari",
-    "featuredHotels": "Featured Hotels",
-    "allHotels": "All Hotels",
-    "sortBy": {
-      "recommended": "Recommended",
-      "priceLow": "Price: Low to High",
-      "priceHigh": "Price: High to Low",
-      "rating": "Rating"
-    },
-    "filters": {
-      "priceRange": "Price Range",
-      "starRating": "Star Rating",
-      "amenities": "Amenities",
-      "clearAll": "Clear All"
-    },
-    "noHotels": "No hotels match those dates",
-    "showMap": "Show on Map",
-    "filtersApplied": "Filters Applied"
-  },
-  "Destinations": {
-    "title": "Kenya Safari Destinations",
-    "subtitle": "Explore Kenya's top safari destinations",
-    "maasaiMara": {
-      "name": "Maasai Mara",
-      "description": "Witness the Great Migration and see the Big Cats in their natural habitat. The most iconic safari destination in Africa.",
-      "highlights": [
-        "Great Migration (July-October)",
-        "Big Cats (Lions, Leopards, Cheetahs)",
-        "Hot Air Balloons",
-        "Maasai Culture"
-      ],
-      "bestTime": "July to March",
-      "highlightsTitle": "Highlights"
-    },
-    "amboseli": {
-      "name": "Amboseli",
-      "description": "See elephants with Kilimanjaro as your backdrop. One of the best places in Africa for wildlife photography.",
-      "highlights": [
-        "Elephant Kings",
-        "Kilimanjaro Views",
-        "Bird Watching",
-        "Swamp Tours"
-      ],
-      "bestTime": "October to March",
-      "highlightsTitle": "Highlights"
-    },
-    "tsavo": {
-      "name": "Tsavo",
-      "description": "Explore Kenya's largest national park with its famous red elephants and vast wilderness.",
-      "highlights": [
-        "Red Elephants",
-        "Vast Wilderness",
-        "Man-Eaters of Tsavo",
-        "Volcano Views"
-      ],
-      "bestTime": "October to March",
-      "highlightsTitle": "Highlights"
-    },
-    "nairobi": {
-      "name": "Nairobi",
-      "description": "Experience urban wildlife and visit Giraffe Manor. The only capital city with a national park inside.",
-      "highlights": [
-        "Urban Safari",
-        "Giraffe Manor",
-        "Elephant Orphanage",
-        "National Museum"
-      ],
-      "bestTime": "June to October",
-      "highlightsTitle": "Highlights"
-    },
-    "samburu": {
-      "name": "Samburu",
-      "description": "Spot the Special Five in the beautiful northern landscape. Unique wildlife found nowhere else.",
-      "highlights": [
-        "Special Five (Reticulated Giraffe, Grevy's Zebra)",
-        "Desert Landscapes",
-        "Samburu Culture",
-        "River Activities"
-      ],
-      "bestTime": "October to March",
-      "highlightsTitle": "Highlights"
-    },
-    "nakuru": {
-      "name": "Lake Nakuru",
-      "description": "See millions of flamingos and rhinoceros at this alkaline lake. A bird photographer's paradise.",
-      "highlights": [
-        "Flamingos",
-        "Rhino Sanctuary",
-        "Bird Watching",
-        "Scenic Views"
-      ],
-      "bestTime": "October to March",
-      "highlightsTitle": "Highlights"
-    },
-    "naivasha": {
-      "name": "Lake Naivasha",
-      "description": "Relax at this beautiful freshwater lake with hippos and boat trips. Perfect weekend getaway.",
-      "highlights": [
-        "Hippos",
-        "Crescent Island",
-        "Boat Trips",
-        "Hell's Gate Cycling"
-      ],
-      "bestTime": "Year-round",
-      "highlightsTitle": "Highlights"
-    },
-    "meru": {
-      "name": "Meru",
-      "description": "Discover the untamed wilderness of Meru National Park. Authentic safari experience off the beaten path.",
-      "highlights": [
-        "Untamed Wilderness",
-        "Black Rhinos",
-        "Off-Road Safari",
-        "Authentic Experience"
-      ],
-      "bestTime": "October to March",
-      "highlightsTitle": "Highlights"
-    },
-    "tsavoEast": {
-      "name": "Tsavo East",
-      "description": "See the famous maneless lions and vast landscapes of Kenya's largest national park.",
-      "highlights": [
-        "Maneless Lions",
-        "Giant Elephants",
-        "Vast Landscapes",
-        "Exclusive Safari"
-      ],
-      "bestTime": "October to March",
-      "highlightsTitle": "Highlights"
-    }
-  },
-  "Footer": {
-    "description": "Kenya's premier safari tour operator since 2012. 10,000+ happy travelers.",
-    "quickLinks": "Quick links",
-    "contactInfo": "Contact info",
-    "followUs": "Follow us",
-    "copyright": "© 2026 Jaetravel Expeditions. All rights reserved.",
-    "address": "Nairobi, Kenya",
-    "phone": "+254 726 485 228",
-    "email": "info@jaetravel.co.ke",
-    "aboutUs": "About us",
-    "ourTeam": "Our team",
-    "careers": "Careers",
-    "termsConditions": "Terms & conditions",
-    "privacyPolicy": "Privacy policy",
-    "paymentMethods": "Payment methods"
-  },
-  "About": {
-    "title": "About Jaetravel Expeditions",
-    "subtitle": "Kenya's trusted safari experts since 2012",
-    "ourStory": "Our story",
-    "ourStoryText": "Jaetravel Expeditions was born in 2012 with a simple mission: to share the magic of Kenya with the world. Since then, we've helped over 10,000 travelers experience unforgettable safari adventures.",
-    "ourMission": "Our mission",
-    "ourMissionText": "To provide authentic, responsible, and unforgettable safari experiences that connect people with Kenya's incredible wildlife and culture.",
-    "ourTeam": "Our team",
-    "ourTeamText": "Our team of expert guides, all born and raised in Kenya, share their deep knowledge of wildlife, culture, and the best-kept secrets of this beautiful country.",
-    "stats": {
-      "travelers": "Travelers",
-      "years": "Years of experience",
-      "destinations": "Destinations",
-      "rating": "Rating"
-    },
-    "whyChooseUs": "Why choose us",
-    "localExperts": "Local experts",
-    "localExpertsText": "Born and raised in Kenya",
-    "personalizedService": "Personalized service",
-    "personalizedServiceText": "Tailored to your needs",
-    "support247": "24/7 support",
-    "support247Text": "Always here for you",
-    "bestValue": "Best value",
-    "bestValueText": "Direct booking, no middlemen"
-  },
-  "Contact": {
-    "title": "Contact Us",
-    "subtitle": "Get in touch for your safari booking",
-    "getInTouch": "Get in touch",
-    "getInTouchText": "We're here to help you plan your perfect safari adventure. Reach out to us anytime.",
-    "form": {
-      "name": "Full name",
-      "email": "Email address",
-      "phone": "Phone number",
-      "message": "Your message",
-      "subject": "Subject",
-      "submit": "Send message",
-      "sending": "Sending",
-      "success": "Message sent — thanks!",
-      "error": "Message didn't send. Try again?"
-    },
-    "info": {
-      "phone": "Phone",
-      "email": "Email",
-      "address": "Address",
-      "hours": "Business hours"
-    },
-    "responseTime": "We typically respond within 24 hours."
-  },
-  "FAQ": {
-    "title": "Frequently Asked Questions",
-    "subtitle": "Find answers to common safari questions",
-    "generalTitle": "General questions",
-    "planningTitle": "Planning your safari",
-    "bookingTitle": "Booking & payments",
-    "onSafariTitle": "On safari",
-    "searchPlaceholder": "Search FAQ..."
-  },
-  "CarHire": {
-    "title": "Car Hire Kenya",
-    "subtitle": "Safari vehicle rental with expert drivers",
-    "ourFleet": "Our Fleet",
-    "whyChooseUs": "Why Choose Our Vehicles",
-    "includes": "What's Included",
-    "perDay": "per day",
-    "unlimitedMileage": "Unlimited mileage",
-    "expertDriver": "Expert driver",
-    "support24": "24/7 support",
-    "insurance": "Full insurance"
-  },
-  "Blog": {
-    "title": "Safari Blog",
-    "subtitle": "Latest tips and stories from Kenya",
-    "readMore": "Read more",
-    "by": "By",
-    "minutes": "min read",
-    "categories": "Categories",
-    "recentPosts": "Recent posts",
-    "popularTags": "Popular tags"
-  },
-  "LuxurySafaris": {
-    "title": "Luxury Safaris",
-    "subtitle": "The ultimate safari experience",
-    "exclusiveTitle": "Exclusive experience",
-    "includes": "What's Included",
-    "fiveStarLodges": "5-star lodges",
-    "personalButler": "Personal butler",
-    "spaWellness": "Spa & wellness",
-    "gourmetDining": "Gourmet dining",
-    "privateGameDrives": "Private game drives",
-    "helicopterTours": "Helicopter tours",
-    "startingFrom": "Starting from",
-    "perPersonPerNight": "per person/night"
-  },
-  "SafariLodges": {
-    "title": "Safari Lodges",
-    "subtitle": "Luxury accommodation in the heart of nature",
-    "viewLodges": "View all lodges"
-  },
-  "SafariCamps": {
-    "title": "Safari Camps",
-    "subtitle": "Authentic tented camp experiences",
-    "authenticExperience": "Authentic experience",
-    "underTheStars": "Sleep under the stars"
-  },
-  "SafariVehicles": {
-    "title": "Safari Vehicles",
-    "subtitle": "Premium 4x4 safari transport",
-    "ourVehicles": "Our vehicles"
-  },
-  "AccessibleSafaris": {
-    "title": "Accessible Safaris",
-    "subtitle": "Safari for everyone, no barriers",
-    "features": "Accessibility features",
-    "accessibleRooms": "Accessible rooms",
-    "wheelchairVehicles": "Wheelchair vehicles",
-    "trainedStaff": "Trained staff"
-  },
-  "Accessibility": {
-    "wheelchairAccessible": "Wheelchair accessible",
-    "accessibleRoom": "Accessible room",
-    "rollInShower": "Roll-in shower",
-    "wideDoorways": "Wide doorways",
-    "hearingLoop": "Hearing loop",
-    "visualAids": "Visual aids",
-    "accessibleVehicle": "Accessible vehicle"
-  }
+ "Navigation": {
+ "home": "Home",
+ "hotels": "Hotels",
+ "destinations": "Destinations",
+ "carHire": "Car Hire",
+ "about": "About Us",
+ "contact": "Contact",
+ "faq": "FAQ",
+ "blog": "Blog",
+ "luxurySafaris": "Luxury Safaris",
+ "safariLodges": "Safari Lodges",
+ "safariCamps": "Safari Camps",
+ "accessibleSafaris": "Accessible Safaris",
+ "safariVehicles": "Safari Vehicles",
+ "bookNow": "Book my trip",
+ "search": "Search",
+ "menu": "Menu",
+ "closeMenu": "Close Menu"
+ },
+ "Home": {
+ "hero": {
+ "title": "Kenya Safari Tours & Hotel Bookings",
+ "subtitle": "Kenya hotel-based safari tours across 9 destinations — Maasai Mara, Amboseli, Nairobi and more. Book real places to stay.",
+ "cta": "Find my safari"
+ },
+ "search": {
+ "title": "Find Your Perfect Safari",
+ "destination": "Destination",
+ "checkIn": "Check-in",
+ "checkOut": "Check-out",
+ "guests": "Guests",
+ "search": "Find hotels",
+ "selectDestination": "Select destination",
+ "anyDestination": "Any Destination"
+ },
+ "featured": {
+ "title": "Featured Destinations",
+ "viewAll": "See all destinations",
+ "safariPackages": "Safari Packages",
+ "hotelsCount": "hotels available"
+ },
+ "safariTypes": {
+ "title": "Safari Experiences",
+ "luxury": "Luxury Safaris",
+ "budget": "Budget Safaris",
+ "family": "Family Safaris",
+ "honeymoon": "Honeymoon",
+ "photography": "Photography",
+ "accessible": "Accessible",
+ "options": "options"
+ },
+ "featuredHotels": {
+ "title": "Featured Hotels & Lodges",
+ "viewAll": "See all hotels",
+ "perNight": "per night",
+ "bookDirect": "Book direct"
+ },
+ "cta": {
+ "title": "Ready for Your Safari Adventure?",
+ "subtitle": "Book your Kenya safari today",
+ "button": "Get in touch",
+ "whyBook": "Why Book With Us"
+ },
+ "trustBadges": {
+ "travelers": "Travelers",
+ "since": "Since 2012",
+ "rating": "Rating",
+ "reviews": "Based on reviews",
+ "secure": "100% Secure",
+ "bookWithConfidence": "Book with confidence",
+ "experts": "Expert Guides",
+ "localExperts": "Local experts"
+ },
+ "whyChoose": {
+ "title": "Why Choose Jaetravel",
+ "localExpertise": "Local Expertise",
+ "localExpertiseDesc": "Born and raised in Kenya, our guides know every corner of this beautiful country.",
+ "bestPrices": "Best Prices",
+ "bestPricesDesc": "Direct booking means no middleman fees. Best rates guaranteed.",
+ "support24": "24/7 Support",
+ "support24Desc": "We're always here for you, before, during and after your safari.",
+ "secureBooking": "Secure Booking",
+ "secureBookingDesc": "Your payment and personal data are always protected."
+ }
+ },
+ "Common": {
+ "bookNow": "Book now",
+ "viewDetails": "See details",
+ "learnMore": "Read more",
+ "perNight": "per night",
+ "perPerson": "per person",
+ "rating": "Rating",
+ "reviews": "reviews",
+ "guests": "Guests",
+ "nights": "nights",
+ "adults": "Adults",
+ "children": "Children",
+ "search": "Search",
+ "filter": "Filter",
+ "sort": "Sort",
+ "price": "Price",
+ "amenities": "Amenities",
+ "location": "Location",
+ "description": "Description",
+ "rooms": "Rooms",
+ "amenitiesLabel": "Amenities",
+ "reviewsLabel": "Reviews",
+ "photos": "Photos",
+ "map": "Map",
+ "contact": "Contact",
+ "email": "Email",
+ "phone": "Phone",
+ "address": "Address",
+ "checkIn": "Check-in",
+ "checkOut": "Check-out",
+ "freeCancellation": "Free Cancellation",
+ "breakfastIncluded": "Breakfast Included",
+ "wifi": "Free WiFi",
+ "parking": "Free Parking",
+ "pool": "Swimming Pool",
+ "spa": "Spa",
+ "restaurant": "Restaurant",
+ "gym": "Fitness Center",
+ "airportTransfer": "Airport Transfer",
+ "loading": "Loading",
+ "noResults": "Nothing matched your search",
+ "error": "Something went wrong",
+ "from": "From",
+ "includes": "Includes",
+ "viewOnMap": "View on Map",
+ "getDirections": "Get Directions",
+ "share": "Share",
+ "print": "Print"
+ },
+ "Hotels": {
+ "title": "Hotels in Kenya",
+ "subtitle": "Find the perfect hotel for your safari",
+ "featuredHotels": "Featured Hotels",
+ "allHotels": "All Hotels",
+ "sortBy": {
+ "recommended": "Recommended",
+ "priceLow": "Price: Low to High",
+ "priceHigh": "Price: High to Low",
+ "rating": "Rating"
+ },
+ "filters": {
+ "priceRange": "Price Range",
+ "starRating": "Star Rating",
+ "amenities": "Amenities",
+ "clearAll": "Clear All"
+ },
+ "noHotels": "No hotels match those dates",
+ "showMap": "Show on Map",
+ "filtersApplied": "Filters Applied"
+ },
+ "Destinations": {
+ "title": "Kenya Safari Destinations",
+ "subtitle": "Explore Kenya's top safari destinations",
+ "maasaiMara": {
+ "name": "Maasai Mara",
+ "description": "Witness the Great Migration and see the Big Cats in their natural habitat. The most iconic safari destination in Africa.",
+ "highlights": [
+ "Great Migration (July-October)",
+ "Big Cats (Lions, Leopards, Cheetahs)",
+ "Hot Air Balloons",
+ "Maasai Culture"
+ ],
+ "bestTime": "July to March",
+ "highlightsTitle": "Highlights"
+ },
+ "amboseli": {
+ "name": "Amboseli",
+ "description": "See elephants with Kilimanjaro as your backdrop. One of the best places in Africa for wildlife photography.",
+ "highlights": [
+ "Elephant Kings",
+ "Kilimanjaro Views",
+ "Bird Watching",
+ "Swamp Tours"
+ ],
+ "bestTime": "October to March",
+ "highlightsTitle": "Highlights"
+ },
+ "tsavo": {
+ "name": "Tsavo",
+ "description": "Explore Kenya's largest national park with its famous red elephants and vast wilderness.",
+ "highlights": [
+ "Red Elephants",
+ "Vast Wilderness",
+ "Man-Eaters of Tsavo",
+ "Volcano Views"
+ ],
+ "bestTime": "October to March",
+ "highlightsTitle": "Highlights"
+ },
+ "nairobi": {
+ "name": "Nairobi",
+ "description": "Experience urban wildlife and visit Giraffe Manor. The only capital city with a national park inside.",
+ "highlights": [
+ "Urban Safari",
+ "Giraffe Manor",
+ "Elephant Orphanage",
+ "National Museum"
+ ],
+ "bestTime": "June to October",
+ "highlightsTitle": "Highlights"
+ },
+ "samburu": {
+ "name": "Samburu",
+ "description": "Spot the Special Five in the beautiful northern landscape. Unique wildlife found nowhere else.",
+ "highlights": [
+ "Special Five (Reticulated Giraffe, Grevy's Zebra)",
+ "Desert Landscapes",
+ "Samburu Culture",
+ "River Activities"
+ ],
+ "bestTime": "October to March",
+ "highlightsTitle": "Highlights"
+ },
+ "nakuru": {
+ "name": "Lake Nakuru",
+ "description": "See millions of flamingos and rhinos at this alkaline lake. Great for bird photography.",
+ "highlights": [
+ "Flamingos",
+ "Rhino Sanctuary",
+ "Bird Watching",
+ "Scenic Views"
+ ],
+ "bestTime": "October to March",
+ "highlightsTitle": "Highlights"
+ },
+ "naivasha": {
+ "name": "Lake Naivasha",
+ "description": "Relax at this beautiful freshwater lake with hippos and boat trips. Perfect weekend getaway.",
+ "highlights": [
+ "Hippos",
+ "Crescent Island",
+ "Boat Trips",
+ "Hell's Gate Cycling"
+ ],
+ "bestTime": "Year-round",
+ "highlightsTitle": "Highlights"
+ },
+ "meru": {
+ "name": "Meru",
+ "description": "Discover the untamed wilderness of Meru National Park. Authentic safari experience off the beaten path.",
+ "highlights": [
+ "Untamed Wilderness",
+ "Black Rhinos",
+ "Off-Road Safari",
+ "Authentic Experience"
+ ],
+ "bestTime": "October to March",
+ "highlightsTitle": "Highlights"
+ },
+ "tsavoEast": {
+ "name": "Tsavo East",
+ "description": "See the famous maneless lions and vast landscapes of Kenya's largest national park.",
+ "highlights": [
+ "Maneless Lions",
+ "Giant Elephants",
+ "Vast Landscapes",
+ "Exclusive Safari"
+ ],
+ "bestTime": "October to March",
+ "highlightsTitle": "Highlights"
+ }
+ },
+ "Footer": {
+ "description": "Kenya safari tour operator since 2012. 10,000+ travelers booked.",
+ "quickLinks": "Quick links",
+ "contactInfo": "Contact info",
+ "followUs": "Follow us",
+ "copyright": "© 2026 Jaetravel Expeditions. All rights reserved.",
+ "address": "Nairobi, Kenya",
+ "phone": "+254 726 485 228",
+ "email": "info@jaetravel.co.ke",
+ "aboutUs": "About us",
+ "ourTeam": "Our team",
+ "careers": "Careers",
+ "termsConditions": "Terms & conditions",
+ "privacyPolicy": "Privacy policy",
+ "paymentMethods": "Payment methods"
+ },
+ "About": {
+ "title": "About Jaetravel Expeditions",
+ "subtitle": "Kenya's trusted safari experts since 2012",
+ "ourStory": "Our story",
+ "ourStoryText": "Jaetravel Expeditions started in 2012 to share Kenya with travelers. Since then we've helped over 10,000 people go on safari.",
+ "ourMission": "Our mission",
+ "ourMissionText": "Responsible safaris that connect people with Kenya's wildlife and culture.",
+ "ourTeam": "Our team",
+ "ourTeamText": "Our team of expert guides, all born and raised in Kenya, share their deep knowledge of wildlife, culture, and the best-kept secrets of this beautiful country.",
+ "stats": {
+ "travelers": "Travelers",
+ "years": "Years of experience",
+ "destinations": "Destinations",
+ "rating": "Rating"
+ },
+ "whyChooseUs": "Why choose us",
+ "localExperts": "Local experts",
+ "localExpertsText": "Born and raised in Kenya",
+ "personalizedService": "Personalized service",
+ "personalizedServiceText": "Tailored to your needs",
+ "support247": "24/7 support",
+ "support247Text": "Always here for you",
+ "bestValue": "Best value",
+ "bestValueText": "Direct booking, no middlemen"
+ },
+ "Contact": {
+ "title": "Contact Us",
+ "subtitle": "Get in touch for your safari booking",
+ "getInTouch": "Get in touch",
+ "getInTouchText": "We're here to help you plan your perfect safari adventure. Reach out to us anytime.",
+ "form": {
+ "name": "Full name",
+ "email": "Email address",
+ "phone": "Phone number",
+ "message": "Your message",
+ "subject": "Subject",
+ "submit": "Send message",
+ "sending": "Sending",
+ "success": "Message sent — thanks!",
+ "error": "Message didn't send. Try again?"
+ },
+ "info": {
+ "phone": "Phone",
+ "email": "Email",
+ "address": "Address",
+ "hours": "Business hours"
+ },
+ "responseTime": "We typically respond within 24 hours."
+ },
+ "FAQ": {
+ "title": "Frequently Asked Questions",
+ "subtitle": "Find answers to common safari questions",
+ "generalTitle": "General questions",
+ "planningTitle": "Planning your safari",
+ "bookingTitle": "Booking & payments",
+ "onSafariTitle": "On safari",
+ "searchPlaceholder": "Search FAQ.."
+ },
+ "CarHire": {
+ "title": "Car Hire Kenya",
+ "subtitle": "Safari vehicle rental with expert drivers",
+ "ourFleet": "Our Fleet",
+ "whyChooseUs": "Why Choose Our Vehicles",
+ "includes": "What's Included",
+ "perDay": "per day",
+ "unlimitedMileage": "Unlimited mileage",
+ "expertDriver": "Expert driver",
+ "support24": "24/7 support",
+ "insurance": "Full insurance"
+ },
+ "Blog": {
+ "title": "Safari Blog",
+ "subtitle": "Latest tips and stories from Kenya",
+ "readMore": "Read more",
+ "by": "By",
+ "minutes": "min read",
+ "categories": "Categories",
+ "recentPosts": "Recent posts",
+ "popularTags": "Popular tags"
+ },
+ "LuxurySafaris": {
+ "title": "Luxury Safaris",
+ "subtitle": "The ultimate safari experience",
+ "exclusiveTitle": "Exclusive experience",
+ "includes": "What's Included",
+ "fiveStarLodges": "5-star lodges",
+ "personalButler": "Personal butler",
+ "spaWellness": "Spa & wellness",
+ "gourmetDining": "Gourmet dining",
+ "privateGameDrives": "Private game drives",
+ "helicopterTours": "Helicopter tours",
+ "startingFrom": "Starting from",
+ "perPersonPerNight": "per person/night"
+ },
+ "SafariLodges": {
+ "title": "Safari Lodges",
+ "subtitle": "Luxury accommodation in the heart of nature",
+ "viewLodges": "View all lodges"
+ },
+ "SafariCamps": {
+ "title": "Safari Camps",
+ "subtitle": "Authentic tented camp experiences",
+ "authenticExperience": "Authentic experience",
+ "underTheStars": "Sleep under the stars"
+ },
+ "SafariVehicles": {
+ "title": "Safari Vehicles",
+ "subtitle": "Premium 4x4 safari transport",
+ "ourVehicles": "Our vehicles"
+ },
+ "AccessibleSafaris": {
+ "title": "Accessible Safaris",
+ "subtitle": "Safari for everyone, no barriers",
+ "features": "Accessibility features",
+ "accessibleRooms": "Accessible rooms",
+ "wheelchairVehicles": "Wheelchair vehicles",
+ "trainedStaff": "Trained staff"
+ },
+ "Accessibility": {
+ "wheelchairAccessible": "Wheelchair accessible",
+ "accessibleRoom": "Accessible room",
+ "rollInShower": "Roll-in shower",
+ "wideDoorways": "Wide doorways",
+ "hearingLoop": "Hearing loop",
+ "visualAids": "Visual aids",
+ "accessibleVehicle": "Accessible vehicle"
+ }
 }
