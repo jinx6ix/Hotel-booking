@@ -1,9 +1,9 @@
-# ...
+
 [vars]
 SMTP_HOST = "mail.jaetravel.co.ke"
 SMTP_PORT = "465"
 SMTP_USER = "info@jaetravel.co.ke"
-# ...
+
 
 name = "hotel-booking"
 main = ".open-next/worker.js"
