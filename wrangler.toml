@@ -5,12 +5,10 @@ compatibility_flags = ["nodejs_compat"]
 upload_source_maps = true
 
 [vars]
-NEXT_PUBLIC_R2_PUBLIC_DOMAIN = "https://jae-images.c99c20d94dabd5f1b7a35c6c1fc791ec.r2.cloudflarestorage.com"
-R2_ACCESS_KEY_ID = "f4bd5e4a4fdf32888ad684828782e07d"
 R2_ACCOUNT_ID = "c99c20d94dabd5f1b7a35c6c1fc791ec"
 R2_BUCKET_NAME = "jae-images"
 R2_PUBLIC_DOMAIN = "https://jae-images.c99c20d94dabd5f1b7a35c6c1fc791ec.r2.cloudflarestorage.com"
-# R2_SECRET_ACCESS_KEY — set via: wrangler secret put R2_SECRET_ACCESS_KEY
+NEXT_PUBLIC_R2_PUBLIC_DOMAIN = "https://jae-images.c99c20d94dabd5f1b7a35c6c1fc791ec.r2.cloudflarestorage.com"
 SMTP_HOST = "mail.jaetravel.co.ke"
 SMTP_PORT = "465"
 SMTP_USER = "info@jaetravel.co.ke"
