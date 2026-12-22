@@ -9,9 +9,12 @@ R2_ACCOUNT_ID = "c99c20d94dabd5f1b7a35c6c1fc791ec"
 R2_BUCKET_NAME = "jae-images"
 R2_PUBLIC_DOMAIN = "https://images.jaetravel.co.ke"
 NEXT_PUBLIC_R2_PUBLIC_DOMAIN = "https://images.jaetravel.co.ke"
+# SMTP (kept for local/dev; Cloudflare Workers cannot make raw TCP SMTP connections)
 SMTP_HOST = "mail.jaetravel.co.ke"
 SMTP_PORT = "465"
 SMTP_USER = "info@jaetravel.co.ke"
+# Resend HTTP email API (used by /api/book-hotel on Cloudflare Pages)
+RESEND_FROM = "Bookings <info@jaetravel.co.ke>"
 
 [assets]
 directory = ".open-next/assets"
